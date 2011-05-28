@@ -1,1 +1,1 @@
-Welcome to the core.logic wiki!
+[[Differences From The Reasoned Schemer]]
