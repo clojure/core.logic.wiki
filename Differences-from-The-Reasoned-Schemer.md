@@ -28,3 +28,16 @@ It can be written like this in core.logic:
     (== (lcons x (lcons y 'salad)) r)))
 ```
 
+TRS 3-10 is written like so in Scheme:
+
+```scheme
+(run 1 (x)
+  (listo '(a b c . x)))
+```
+
+Can be written like this in core.logic:
+
+```clj
+(run 1 [x]
+  (listo (llist a b c x)))
+```
