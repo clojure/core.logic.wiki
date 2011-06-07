@@ -41,3 +41,10 @@ Can be written like this in core.logic:
 (run 1 [x]
   (listo (llist a b c x)))
 ```
+
+There is no predicate **pair?**, however you can provide one yourself with the following:
+
+```clj
+(defn pair? [x]
+   (or (lcons? x) (and (coll? x) (seq x))))
+```
