@@ -48,3 +48,5 @@ There is no predicate **pair?**, however you can provide one yourself with the f
 (defn pair? [x]
    (or (lcons? x) (and (coll? x) (seq x))))
 ```
+
+Related, implementing **list?** as shown in 3-1 is unnecessary. **seq?** is more appropiate in Clojure. This is because proper list-like things and pairs are not conflated in Clojure as they are in Scheme.
