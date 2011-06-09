@@ -49,4 +49,9 @@ There is no predicate **pair?**, however you can provide one yourself with the f
    (or (lcons? x) (and (coll? x) (seq x))))
 ```
 
-Related, implementing **list?** as shown in 3-1 is unnecessary. **seq?** is more appropiate in Clojure. This is because proper list-like things and pairs are not conflated in Clojure as they are in Scheme.
+Related, implementing **list?** as shown in TRS 3-1 is unnecessary. **seq?** is more appropiate in Clojure. This is because proper list-like things and pairs are not conflated in Clojure as they are in Scheme. In general you should not use vectors when working through TRS. Use **list** or a quoted **list**. TRS examples that use Scheme *quasiquote* will need to written like so (TRS 3-7):
+
+```clj
+(run* [x]
+   (listo (list 'a 'b x 'd)))
+```
