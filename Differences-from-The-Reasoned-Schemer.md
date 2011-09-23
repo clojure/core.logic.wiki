@@ -2,7 +2,6 @@ The following are the most important differences from version of miniKanren desc
 
 * **#s** is **s#**
 * **#u** is **u#**
-* **fresh** is **exist**
 * **conde** is actually **condi**. There is no **conde** as is presented in the book. This means the order of results may not match what is shown in the book.
 * **conde** does not support defining an **else** clause.
 * Clojure has no way to create pairs (sequences with improper tails). The core.logic **lcons** constructor fn provides this behavior. **llist** is a convenience macro that expands out into nested **lcons** expressions.
@@ -23,7 +22,7 @@ It can be written like this in core.logic:
 
 ```clj
 (run* [r]
-  (exist [x y]
+  (fresh [x y]
     (== (lcons x (lcons y 'salad)) r)))
 ```
 
