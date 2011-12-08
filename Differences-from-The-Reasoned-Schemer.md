@@ -30,14 +30,14 @@ TRS 3-10 is written like so in Scheme:
 
 ```scheme
 (run 1 (x)
-  (listo '(a b c . x)))
+  (listo `(a b c . ,x)))
 ```
 
 Can be written like this in core.logic:
 
 ```clj
 (run 1 [x]
-  (listo (llist a b c x)))
+  (listo (llist 'a 'b 'c x)))
 ```
 
 There is no predicate **pair?**, however you can provide one yourself with the following:
