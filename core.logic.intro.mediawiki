@@ -1,4 +1,4 @@
-* Introduction
+= Introduction =
 This is a top-down introduction to core.logic which
 attempts to lead you that elusive AHA! moment of understanding what
 logic programming is about.
@@ -11,7 +11,7 @@ hand we build up from the basic logic operators to simple programs.
 This is (hopefully) the first of a series of articles that will further explore
 core.logic's capabilities.
 
-* Logic Programming
+= Logic Programming =
 A logic program consists of a logic expression(s) and a solution
 engine or solver.  A logic expression is a set of logic variables and
 constraints upon those variables.  The logic expression is input to the
@@ -24,7 +24,7 @@ This setup is similar to SQL programming, which is a relational
 statement that is input to a relational engine which returns all data
 in the database consistent with that statement.
 
-* Core.logic syntax
+= Core.logic syntax =
 A core.logic program is written
 
  (run* [logic-variable]
@@ -34,17 +34,17 @@ This means: take the set of logic-expressions, run them through the
 solver and return all the values of logic-variable that satisfy the
 logic-expression.
 
-** Logic Expression
+== Logic Expression ==
 A logic expression comprises a set of logic variables and a set of
 constraints upon the values that those logic variables can assume.
 
-*** Logic Variables
+=== Logic Variables ===
 A logic variable, or lvar, is a variable that contains an ambiguous
 value. That is, the variable can take several values, but only one at a
 time. Precisely how this is done is beyond the scope of this
 introduction.
 
-*** Constraints
+=== Constraints ===
 Constraints are expressions that limit the values the lvars may assume.
 
 * Motivating Example
@@ -65,10 +65,10 @@ This is what logic programming is all about: declaring logic variables
 and defining constraints on them and having a logic engine figure out
 what values of the variables satisfy the constraints.
 
-* How its done
+= How its done =
 We now explore each of these concepts further to develop a better understanding.
 
-** More on Logic Variables
+== More on Logic Variables ==
 Logic variables are similar to locals in Clojure. You can declare
 their value, they are lexically scoped, and not assignable. Most of the
 similarities end there.
@@ -103,7 +103,7 @@ operator, much like 'let' in normal Clojure.  For instance the snippet
 introduces three logic variables a, b and c, that may be used within
 the logic-expressions.
 
-** More on Constraints
+== More on Constraints ==
 Logic expressions constrain the values of logic variables. All
 expressions directly beneath run* are combined in a logical AND
 (sometimes referred to as conjunction). So in
@@ -116,7 +116,7 @@ expressions directly beneath run* are combined in a logical AND
 each expression constrains q in some way, and run* will return the
 values of q that satisfies all three constraints in the expression.
 
-*** Goals
+=== Goals ===
 core.logic is based upon miniKanren. miniKanren dictates that we
 define our constraints in a particular way. Each is a goal that
 either succeeds or fails.
@@ -126,15 +126,15 @@ returns the value of q in each case where the logic expression, as a whole,
 succeeds. In the example above all the goals are conjunction, hence
 the expression succeeds if and only if all the goals succeed.
 
-** The core.logic operators
+== The core.logic operators ==
 miniKanren and hence core.logic are based upon three core operators:
 fresh, == and conde.
 
-*** fresh
+=== fresh ===
 We have already seen fresh, which introduces new lvars, in the fresh
 state, into the logic program.
 
-*** unify, or ==
+=== unify, or == ===
 The most fundamental operator is ==, or unify:
 
  (== lvar1 lvar2)
@@ -143,7 +143,7 @@ which serves to constrain each lvar to have the same set of possible
 values.  It is a goal that succeeds if lvar1 can be made equal to
 lvar2, otherwise it fails.
 
-**** Unification of a single lvar with a literal
+==== Unification of a single lvar with a literal ====
 In the simplest case you can use Clojure literals for lvar1 or lvar2.
 For example the expression:
 
@@ -199,7 +199,7 @@ returns (): there are no values of q that satisfy all the constraints.
 That is, it's impossible for q to equal 1 AND for q to equal 2 at
 the same time.
 
-**** Unification of two lvars
+==== Unification of two lvars ====
 When you unify two lvars, the operation constrains each lvar to have
 the same set of possible values.  A mental shortcut is to consider
 unification to be the intersection of the two sets lvar values.
@@ -242,7 +242,7 @@ to being either 1 or 2 or 3.  Then we constrain q to being either 3 or
 4 or 5.  Finally we unify a and q leaving both with the value
 of their intersection:  (1, 2, 3) intersection (3, 4, 5), (3).
 
-**** Core.logic is Declarative
+==== Core.logic is Declarative ====
 Now some magic: the order of constraints does not matter as far as the
 value of the (run* ...)  expression is concerned.  So the programs:
 
@@ -266,7 +266,7 @@ value of the (run* ...)  expression is concerned.  So the programs:
 
 all evaluate to (3).
 
-*** The final operator, conde
+=== The final operator, conde ===
 We have introduced run*, fresh and ==, and there is only one more
 operator: conde. Unsurprisingly conde behaves a lot like cond, and is
 logical disjunction (OR). Its syntax is
@@ -363,13 +363,13 @@ returns (1 2).  The difference here is that each unification is in a
 different clause of conde, and each can succeeds independently,
 producing a value for q.
 
-** More Goals
-We've seen the interaction of the three operators: fresh, conde and
-==, and these are the primitives of logic programming. core.logic
+== More Goals ==
+We've seen the interaction of the three operators: fresh, conde and ==,
+and these are the primitives of logic programming. core.logic
 provides some higher level goals based on these primitives, let's take
 a look at a few of them.
 
-*** Conso (the Magnificent)
+=== Conso (the Magnificent) ===
 The most basic of these goals is conso; understand this and the rest will
 follow.  Conso is, unsurprisingly, the logic programming equivalent of
 cons. Recall
@@ -418,7 +418,7 @@ added as the head becomes the list [1 2 3].
 
 In summary: (conso f r s) succeeds if (first s) is f and (rest s) is r.
 
-*** Resto
+===  Resto ===
 Resto is the complement of conso
 
  (resto l r)
@@ -434,7 +434,7 @@ showed for conso apply here too.
 
 In summary: (resto l r) succeeds if (rest l) is r.
 
-*** Membero
+=== Membero ===
 
 We've already had a sneak peak at membero:
 
@@ -456,7 +456,7 @@ of [1 3 8 q].
 
 In summary: (membero x l) succeeds if x is any of the members of l.
 
-* Summary
+= Summary =
 This introduction has given the basic idea of logic programming: it is
 a set of logic variables and the set of constraints upon them, which
 are input to a solution engine which returns the complete set of
