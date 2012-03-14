@@ -1,2 +1,2 @@
-* [[A Core.logic Primer]] - This is intended as a "Start Here" document for explaining the core concepts of miniKanren and getting you on your feet.
+* [[A Core.logic Primer]] - A "Start Here" document on the core concepts of miniKanren.
 * [[Differences From The Reasoned Schemer]]
