@@ -240,7 +240,7 @@ unification is
 Here we introduce an additional lvar, a, with fresh and constrain it
 to being either 1 or 2 or 3.  Then we constrain q to being either 3 or
 4 or 5.  Finally we unify a and q leaving both with the value
-of their intersection:  (1, 2, 3) intersection (3, 4, 5), (3).
+of their intersection: (3).
 
 ==== Core.logic is Declarative ====
 Now some magic: the order of constraints does not matter as far as the
@@ -374,12 +374,13 @@ The most basic of these goals is conso; understand this and the rest will
 follow.  Conso is, unsurprisingly, the logic programming equivalent of
 cons. Recall
 
- (cons x r) returns s
+ (cons x r) 
 
-where s is a seq with the element x as its head and the seq r as its rest:
+returns s where s is a seq with the element x as its head and the seq r as its rest:
 
- (cons 0 [1 2 3])  returns (0 1 2 3).
+ (cons 0 [1 2 3])  
 
+returns (0 1 2 3). 
 Conso is very similar but with the 'resulting' seq passed as an argument
 
  (conso x r s)
@@ -407,14 +408,14 @@ returns ((2 3)); q is constrained to be that list which, when
   (run* [q]
     (conso q [2 3] [1 2 3]))
 
-returns (1); q is the element that when added to the head of [2 3]
-results in [1 2 3].  Even more interesting:
+returns (1); q is the element that when added to the head of the vector (2 3)
+results in vector (1 2 3).  Even more interesting:
 
   (run* [q]
     (conso 1 [2 q] [1 2 3]))
 
-returns (3); q is that element of the list [2 element] that when 1 is
-added as the head becomes the list [1 2 3].
+returns (3); q is that element of the vector (2 element) that when 1 is
+added as the head becomes the vector (1 2 3).
 
 In summary: (conso f r s) succeeds if (first s) is f and (rest s) is r.
 
