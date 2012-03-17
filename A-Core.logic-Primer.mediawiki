@@ -65,6 +65,10 @@ This is what logic programming is all about: declaring logic variables
 and defining constraints on them and having a logic engine figure out
 what values of the variables satisfy the constraints.
 
+== Note on naming conventions ==
+
+Functions that are used with core.logic are somewhat special - in fact they have little meaning outside of run/run*. In order to differentiate relations from regular Clojure functions, we often append an *o*, *e*, *u*, or *a*. These may seem strange at first- but rest assured, as you delve further into core.logic you'll find that it's convenient to mix and match functional programming with logic programming and the naming convention simplifies reading more sophisticated core.logic programs.
+
 = How its done =
 We now explore each of these concepts further to develop a better understanding.
 
