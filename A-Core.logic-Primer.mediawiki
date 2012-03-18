@@ -4,7 +4,7 @@ attempts to lead you to that elusive AHA! moment of understanding what
 logic programming is about.
 
 We begin with a high level overview of the purpose and basic syntax of
-core.logic and then show an small example of the sort of questions
+core.logic and then show a small example of the sort of questions
 logic programming attempts to answer.  With that understanding in
 hand we build up from the basic logic operators to simple programs.
 
