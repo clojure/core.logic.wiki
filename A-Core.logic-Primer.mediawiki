@@ -1,6 +1,6 @@
 = Introduction =
 This is a top-down introduction to core.logic which
-attempts to lead you that elusive AHA! moment of understanding what
+attempts to lead you to that elusive AHA! moment of understanding what
 logic programming is about.
 
 We begin with a high level overview of the purpose and basic syntax of
