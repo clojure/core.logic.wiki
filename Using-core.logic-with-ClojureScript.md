@@ -1,6 +1,6 @@
 ## Differences from core.logic in Clojure
 
-Basic core.logic works with ClojureScript. How many thing that work in Clojure have not yet been implemented for ClojureScript:
+Basic core.logic works with ClojureScript. Some things that work in Clojure have not yet been implemented for ClojureScript including the following:
 
 * disequality constraints
 * tabling
