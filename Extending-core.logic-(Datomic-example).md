@@ -1,4 +1,4 @@
-## Unification
+## Unifying Custom Data Structures
 
 core.logic was designed with extensibility in mind. You may want to unify your own custom data structures - not only the ones provided for by Clojure. To see how this can be done we'll use Datomic datums as an example.
 
