@@ -2,12 +2,15 @@
 
 core.logic was designed with extensibility in mind. You may want to unify your own custom data structures - not only the ones provided for by Clojure. To see how this can be done we'll use Datomic Datum's as an example.
 
-For the following examples, assume the following ns declaration:
+For the following examples, we assume you have created a Datomic test db and we assume the following ns declaration:
 
 ```clojure
 (ns example
   (:use [datomic.api :only [db q] :as d])
   (:require [clojure.core.logic :as l]))
+
+(def uri "datomic:dev://localhost:4334/test")
+(def conn (d/connect uri))
 ```
 
 In order for your custom data structure to participate in unification it must implement <code>IUnifyTerms</code>. But before that you should go ahead and define a protocol for unification with _your_ data structure. It should look something like this:
@@ -71,3 +74,26 @@ Unification is a binary operation - we must handle the possibility of a Datum ap
 ```
 
 There is nothing more to do. Datums can now participate in unification.
+
+## Custom Data Sources
+
+In order to write any interesting relational programs against Datomic we need to be ability to unify with external data sources. This can be accomplished with <code>to-stream</code>.
+
+```clojure
+(defn datomic-rel [q]
+  (fn [a]
+    (l/to-stream
+     (map #(l/unify a % q) (d/datoms (db conn) :eavt)))))
+```
+
+<code>to-stream</code> creates a stream of choices suitable for core.logic's operation. It can take any seqable data structure. In this case we simply read out raw index data from Datomic. We unify each datum with the closed over argument <code>q</code>. This is important - core.logic relation are just closures. They must return a function that takes a single argument (in this case <code>a</code>) which is the current substitution.
+
+You can know run core.logic queries against Datomic:
+
+```clojure
+(l/run* [q]
+  (l/fresh [e a v t]
+    (l/== v true)
+    (datomic-rel [e a v t])
+    (l/== q [e a v t])))
+```
