@@ -43,7 +43,7 @@ There are now some base cases we must handle - unification with <code>nil</code>
   (unify-with-datum [v u s] false))
 ```
 
-In the case of datums we probably would like unification to possibly succeed with any sensible instance of <code>clojure.lang.Sequential</code>. This is because Datums are 4 element tuples. We now implement a simple function that does this. Again returning <code>false</code> for failed unification. 
+In the case of datums we probably would like unification to possibly succeed with any sensible instance of <code>clojure.lang.Sequential</code>. This is because datums are 4 element tuples. We now implement a simple function that does this. Again returning <code>false</code> for failed unification. 
 
 ```clojure
 (defn unify-with-datum* [v u s]
