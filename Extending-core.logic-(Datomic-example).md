@@ -49,9 +49,7 @@ In the case of datums we probably would like unification to possibly succeed wit
 (defn unify-with-datum* [v u s]
   (loop [i 0 v v s s]
     (if (== i 4)
-      (if (seq v)
-        false
-        s)
+      (if (seq v) false s)
       (if-let [s (l/unify s (first v) (nth u i))]
         (recur (inc i) (next v) s)
         false))))
