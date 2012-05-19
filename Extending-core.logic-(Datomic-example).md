@@ -2,7 +2,7 @@
 
 core.logic was designed with extensibility in mind. You may want to unify your own custom data structures - not only the ones provided by Clojure. To see how this can be done we'll use Datomic datums as an example.
 
-For the following examples, we assume you have created a Datomic test db and we assume the following ns declaration:
+For the following examples we assume you have created a Datomic test db and the following ns declaration:
 
 ```clojure
 (ns example
