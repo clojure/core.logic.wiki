@@ -88,7 +88,7 @@ In order to write any interesting relational programs against Datomic we need to
 
 <code>to-stream</code> creates a stream of choices suitable for core.logic's operation. It can take any seqable data structure. In this case we simply read out raw index data from Datomic. We unify each datum with the closed over argument <code>q</code>. This is important - core.logic relations are just closures. They must return a function that takes a single argument (in this case <code>a</code>) which is the current substitution.
 
-You can know run core.logic queries against Datomic:
+You can now run core.logic queries against Datomic:
 
 ```clojure
 (l/run* [q]
