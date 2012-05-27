@@ -173,7 +173,7 @@ evaluates to: ({:a 1, :b 2}).  Similarly
 
 returns (1), which is rather exciting.
 
-Finally, the order of the arguments to == is irrelevent,
+Finally, the order of the arguments to == is irrelevant,
 
  (run* [q]
    (== 1 q))
