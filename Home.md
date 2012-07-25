@@ -2,3 +2,4 @@
 * [[Differences From The Reasoned Schemer]]
 * [[Using core.logic with ClojureScript]]
 * [[Extending core.logic (Datomic example)]]
+* [[Projects using core.logic]]
