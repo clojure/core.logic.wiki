@@ -1,4 +1,4 @@
-### Simple in memory database
+### Simple in-memory database
 
 Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>defrel</code> and <code>fact</code>.
 
