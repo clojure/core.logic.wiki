@@ -1,7 +1,9 @@
 ## Roadmap
 ### Immediate
 * Parallel Execution, [fork-join](http://github.com/clojure/core.logic/tree/fork-join)
+  more information [here](http://www.clojure.net/2012/03/26/Messin-with-core.logic/)
 * Fair Conjunction, [fair-conj2](http://github.com/clojure/core.logic/tree/fair-conj2)
+  more information [here](http://clj-me.cgrand.net/2012/04/06/fair-conjunction-status-report/)
 
 ### Future
 * Environment Trimming
