@@ -1,4 +1,4 @@
-## A classic AI program:
+### A classic AI program:
 
 ```clj
 (ns classic-ai-example
