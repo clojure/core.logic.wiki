@@ -60,11 +60,11 @@
                (get-square rows x y))]
     (run 1 [q]
       (== q vars)
-      (everyo #(infd % (domain 1 2 3 4 5 6 7 8 9)) vars)
+      (everyg #(infd % (domain 1 2 3 4 5 6 7 8 9)) vars)
       (init vars hints)
-      (everyo distinctfd rows)
-      (everyo distinctfd cols)
-      (everyo distinctfd sqs))))
+      (everyg distinctfd rows)
+      (everyg distinctfd cols)
+      (everyg distinctfd sqs))))
 ```
 ### A type inferencer for the simply typed lambda calculus
 
