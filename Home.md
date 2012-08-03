@@ -10,3 +10,4 @@
 * [[Using core.logic with ClojureScript]]
 * [[Extending core.logic (Datomic example)]]
 * [[Projects using core.logic]]
+* [[Translations from Prolog]]
