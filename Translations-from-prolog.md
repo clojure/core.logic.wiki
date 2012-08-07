@@ -1,4 +1,3 @@
-
 Ok, we are going to see how to translate the knight's moves from prolog to core.logic. First of all forgive me if my terminology is not always correct/logic-oriented (i am just starting!)...
 
 right, so here is the prolog version (it seems a lot but don't worry):
@@ -127,6 +126,8 @@ In exactly the same way as we did the knight we can do the king and the pawn as 
 Unfortunately, these are the only 3 chess-pieces that can be implemented this way (simply by enumerating cases). For other pieces I used something slightly different which I don't know if it is idiomatic but at least seems to be and it is working just fine. However I need to make clear that I wrote this today and so it has not been thoroughly tested:
 
 ```clojure
+(def ^:const board (vec (range 8)))
+
 (defn rook-moves 
 "Returns the available moves for a rook (on a 8x8 grid) given its current position."
 [x y]
