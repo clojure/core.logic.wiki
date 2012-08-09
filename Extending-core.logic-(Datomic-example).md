@@ -31,7 +31,7 @@ Now we can implement <code>IUnifyTerms</code> For Datomic datums like so:
 
 <code>u</code> is of course the datum, <code>v</code> is other data structure being unified with and <code>s</code> is the substitutions map. This code simply calls the new protocol function defined by your custom unification protocol. Note that we flipped the order of the arguments - this is critical - unification works via double dispatch in order to resolve the types of the terms being unified. We know <code>u</code> is a datum, we must now see if the unknown <code>v</code> has implemented <code>unify-with-datum</code> such that this operation will succeed.
 
-There are now some base cases we must handle - unification with <code>nil</code> as well as the default unification behavior. Generally these should just return <code>false</code> (_Note in the near future failed unification will probably be required to return nil_).
+There are now some base cases we must handle - unification with <code>nil</code> as well as the default unification behavior. Generally these should just return <code>false</code> in core.logic 0.7.5, in core.logic 0.8.0 or greater failed unifications should return <code>nil</code>.
 
 ```clojure
 (extend-protocol IUnifyWithDatum
