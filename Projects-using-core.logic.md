@@ -1,4 +1,6 @@
-* [kibit](http://github.com/jonase/kibit)
-* [webdriver-logic](http://github.com/semperos/webdriver-logic)
-* [monotony](http://github.com/aredington/monotony)
-* [piplin](http://github.com/dgrnbrg/piplin)
+* [kibit](http://github.com/jonase/kibit), static analysis of Clojure programs
+* [webdriver-logic](http://github.com/semperos/webdriver-logic), automated browser testing
+* [monotony](http://github.com/aredington/monotony), reasoning about time
+* [piplin](http://github.com/dgrnbrg/piplin), hardware layout
+* [damp.qwal](http://github.com/ReinoutStevens/damp.qwal), regular path expressions
+* [damp.ekeko](http://github.com/cderoove/damp.ekeko), query the Java AST in Eclipse
