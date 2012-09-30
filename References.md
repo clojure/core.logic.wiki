@@ -1,5 +1,6 @@
 A non-exhaustive list of influences and references:
 
+* [Finite Domain Constraint Programming in Oz. A Tutorial](http://www.mozart-oz.org/documentation/fdt/)
 * [cKanren](http://scheme2011.ucombinator.org/papers/Alvis2011.pdf)
 * [Efficient Constraint Propagation Engines](http://www.gecode.org/paper.html?id=SchulteStuckey:TOPLAS:2008)
 * [Techniques for Efficient Constraint Propagation](http://www.gecode.org/paper.html?id=Lagerkvist:Lic:Diss:2008)
