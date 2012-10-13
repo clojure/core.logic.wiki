@@ -16,7 +16,7 @@ A logic program consists of a logic expression(s) and a solution
 engine or solver.  A logic expression is a set of logic variables and
 constraints upon those variables.  The logic expression is input to the
 logic engine which returns all assignments to the logic variables that
-satisfy the constraints in the expresion.  Generally speaking you
+satisfy the constraints in the expression.  Generally speaking you
 write the logic expression, and the solver is provided (core.logic is
 the solver).
 
