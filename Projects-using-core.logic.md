@@ -2,6 +2,7 @@
 * [webdriver-logic](http://github.com/semperos/webdriver-logic), automated browser testing
 * [monotony](http://github.com/aredington/monotony), reasoning about time
 * [piplin](http://github.com/dgrnbrg/piplin), hardware description language
+* [guzheng](http://github.com/dgrnbrg/guzheng), Clojure code coverage tool
 * [damp.qwal](http://github.com/ReinoutStevens/damp.qwal), regular path expressions
 * [damp.ekeko](http://github.com/cderoove/damp.ekeko), query the Java AST in Eclipse
 * [funnyqt](https://github.com/jgralab/funnyqt), a model querying and transformation library
