@@ -1,6 +1,6 @@
 ## Overview
 * [[Features]] -  quick overview of what core.logic provides
-* [[Examples]] - short examples of what core.logic looks lke
+* [[Examples]] - short examples of what core.logic looks like
 * [[Development]] - how to contribute
 * [[References]] - inspiration, alternative implementations, and cool stuff
 
