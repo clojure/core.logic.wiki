@@ -1,6 +1,6 @@
 ## Overview
-* [[Examples]]
 * [[Features]]
+* [[Examples]]
 * [[Development]]
 * [[References]]
 
