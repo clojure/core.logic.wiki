@@ -1,8 +1,8 @@
 ## Overview
-* [[Features]]
-* [[Examples]]
-* [[Development]]
-* [[References]]
+* [[Features]]-  quick overview of what core.logic provides
+* [[Examples]] - short examples of what core.logic looks lke
+* [[Development]] - how to contribute
+* [[References]] - inspiration, alternative implementations, and cool stuff
 
 ## More Resources
 * [[A Core.logic Primer]] - A "Start Here" document on the core concepts of miniKanren.
