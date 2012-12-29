@@ -61,7 +61,7 @@ core.logic has rapidly evolving support for different forms of [constraint logic
 
 CLP(Tree) is pretty simple and adds only one new operator `!=`. Given two terms the use of the `!=` operator will guarantee that the two terms will never unify, in some sense this is "opposite" of what is provided by the unification operator `==`.
 
-The most straightforward use is to just check that something is not not equal to some other simple value.
+The most straightforward use is to just check that something is not equal to some other simple value.
 
 ```clj
 (run* [q]
