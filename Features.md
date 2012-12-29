@@ -1,4 +1,4 @@
-### Simple in-memory database
+## Simple in-memory database
 
 Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>defrel</code> and <code>fact</code>.
 
@@ -38,7 +38,7 @@ It's important to index relationships so that the time to run queries doesn't gr
 (defrel likes ^{:index true} p1 ^{:index true} p2)
 ```
 
-### A la carte unifier
+## A la carte unifier
 
 core.logic comes with a unifier that can be used much like [core.unify](https://github.com/clojure/core.unify):
 
@@ -53,11 +53,11 @@ The above is quite slow since we have to walk the data structure and replace the
   (unifier* u w))
 ```
 
-### Constraint Logic Programming (CLP)
+## Constraint Logic Programming (CLP)
 
 core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, know as CLP(FD).
 
-#### CLP(Tree)
+### CLP(Tree)
 
 CLP(Tree) is pretty simple and adds only one new operator `!=`. Given two terms the use of the `!=` operator will guarantee that the two terms will never unify, in some sense this is "opposite" of what is provided by the unification operator `==`.
 
@@ -81,7 +81,7 @@ You can of course use disequality on much more complex terms:
 
 This means something slightly different than what you might think at first glance. It acutally reads as "It should never be the case the x is equal to 2 AND y is equal to 1." Thus if `y` gets unified with the value 3 this whole constraint can be discarded. However if `y` gets unified with 1 then the constraint will continue checking to ensure that `x` never becomes unified with 2.
 
-#### CLP(FD)
+### CLP(FD)
 
 core.logic now has a large set of useful operators for constraint logic programming over finite domains, that is postitive integers. Prior to these additions arithmetic often required copious use of `project` making these core.logic programs non-relational.
 
@@ -131,7 +131,7 @@ Thus you can write the following:
 
 Note that `[5 5]` is no longer in the set of returned solutions.
 
-### Tabling
+## Tabling
 
 core.logic as of version 0.5.4 supports tabling. Certain kinds of logic programs that would not terminate in Prolog will terminate in core.logic if you create a tabled goal.
 
@@ -153,7 +153,7 @@ core.logic as of version 0.5.4 supports tabling. Certain kinds of logic programs
 (run* [q] (patho :a q))
 ```
 
-### Definite Clause Grammars (Experimental)
+## Definite Clause Grammars (Experimental)
 
 core.logic has Prolog-type [Definite Clause Grammar](http://http://en.wikipedia.org/wiki/Definite_clause_grammar) syntax for parsing. Until core.logic gets support for environment trimming this feature should be considered for experimental use only.
 
