@@ -94,7 +94,7 @@ core.logic include the following CLP(FD) operators: `+fd`, `-fd`, `*fd`, `quotfd
 
 A fairly simple example that quickly reveals how interesting this functionality is:
 
-```cl
+```clj
 (run* [q]
   (fresh [x y]
     (infd x y (interval 1 10))
