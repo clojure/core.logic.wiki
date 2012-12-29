@@ -37,7 +37,9 @@ It's important to index relationships so that the time to run queries doesn't gr
 ; Clojure 1.2.0
 (defrel likes ^{:index true} p1 ^{:index true} p2)
 ```
-** A la carte unifier
+
+### A la carte unifier
+
 core.logic comes with a unifier that can be used much like [core.unify](https://github.com/clojure/core.unify):
 
 ```clj
@@ -50,6 +52,84 @@ The above is quite slow since we have to walk the data structure and replace the
 (let [[u w] (map prep ['(?x ?y) (1 2)])]
   (unifier* u w))
 ```
+
+### Constraint Logic Programming (CLP)
+
+core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, know as CLP(FD).
+
+#### CLP(Tree)
+
+CLP(Tree) is pretty simple and adds only one new operator `!=`. Given two terms the use of the `!=` operator will guarantee that the two terms will never unify, in some sense this is "opposite" of what is provided by the unification operator `==`.
+
+The most straightforward use is to just check that something is not not equal to some other simple value.
+
+```clojure
+(run* [q]
+  (!= q 1)) ; => ((_0 :- (!= _0 1)))
+```
+
+The strange return value is what happens when a var that has never been given a specific value has a constraint on it. This can be read as anything, as long as that anything is not equal to 1.
+
+You can of course use disequality on much more complex terms:
+
+```clojure
+(run* [q]
+  (fresh [x y]
+    (!= [1 x] [y 2])
+    (== q [x y])))
+```
+
+This means something slightly different than what you might think at first glance. It acutally reads as "It should never be the case the x is equal to 2 AND y is equal to 1." Thus if `y` gets unified with the value 3 this whole constraint can be discarded. However if `y` gets unified with 1 then the constraint will continue checking to ensure that `x` never becomes unified with 2.
+
+#### CLP(FD)
+
+core.logic now has a large set of useful operators for constraint logic programming over finite domains, that is postitive integers. Prior to these additions arithmetic often required copious use of `project` making these core.logic programs non-relational.
+
+core.logic include the following CLP(FD) operators: `+fd`, `-fd`, `*fd`, `quotfd`, `=fd`, `!=fd`, `<fd`, `<=fd`, `>fd`, `>=fd`, and `distinctfd`. In order for logic vars to be used with these operators a domain must be declared.
+
+```clj
+(run* [q]
+  (infd q (interval 1 5))) ; => (1 2 3 4 5)
+```
+
+A fairly simple example that quickly reveals how interesting this functionality is:
+
+```cl
+(run* [q]
+  (fresh [x y]
+    (infd x y (interval 1 10))
+    (+fd x y 10)
+    (== q [x y]))) ; => ([1 9] [2 8] [3 7] [4 6] [5 5] [6 4] [7 3] [8 2] [9 1])
+```
+
+Also included is a macro for writing equations to eliminate the tedium that arises from entering in constraint operations in terms of only two or three arguments, there are no variadic CLP(FD) operators as of yet. Even if there were you still need to create fresh transient intermediate vars to communicate between the various operators.
+
+Enter `eqfd`. `eqfd` is a macro that allows you to write arithmetic expressions in normal Lisp syntax which will be expanded into the appropriate series of CLP(FD) operators. It will create the transient intermediate vars for you and domain inference will be applied.
+
+Thus you can write the following:
+
+```clj
+(run* [q]
+  (fresh [x y]
+    (infd x y (interval 0 9))
+    (eqfd
+      (= (+ x y) 9)
+      (= (+ (* x 2) (* y 4)) 24))
+    (== q [x y])))
+```
+
+`distinctfd` is a particular useful constraint, it guarantees that all the finite domain variables passed to do not ever take on the same value.
+
+```
+(run* [q]
+  (fresh [x y]
+    (infd x y (interval 1 10))
+    (+fd x y 10)
+    (distinctfd [x y])
+    (== q [x y]))) ; => ([1 9] [2 8] [3 7] [4 6] [6 4] [7 3] [8 2] [9 1])
+```
+
+Note that `[5 5]` is no longer in the set of returned solutions.
 
 ### Tabling
 
@@ -103,20 +183,3 @@ core.logic has Prolog-type [Definite Clause Grammar](http://http://en.wikipedia.
 
 ;; ([:s [:np [:d the] [:n bat]] [:vp [:v eats] [:np [:d a] [:n cat]]]])
 ```
-
-### Constraint Logic Programming (CLP)
-
-core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, know as CLP(FD).
-
-#### CLP(Tree)
-
-CLP(Tree) is pretty simple and adds only one new operator `!=`. Given two terms the use of the `!=` operator will guarantee that the two terms will never unify, in some sense this is "opposite" of what is provided by the unification operator `==`.
-
-The most straightforward use is to just check that something is not not equal to some other simple value.
-
-```clojure
-(run* [q]
-  (!= q))
-```
-
-#### CLP(FD)
