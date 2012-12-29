@@ -50,9 +50,6 @@ The above is quite slow since we have to walk the data structure and replace the
 (let [[u w] (map prep ['(?x ?y) (1 2)])]
   (unifier* u w))
 ```
-### CLP(FD)
-
-### CLP(Tree) (Disequality)
 
 ### Tabling
 
@@ -78,7 +75,7 @@ core.logic as of version 0.5.4 supports tabling. Certain kinds of logic programs
 
 ### Definite Clause Grammars (Experimental)
 
-core.logic has Prolog-type DCG syntax for parsing:
+core.logic has Prolog-type [Definite Clause Grammar](http://http://en.wikipedia.org/wiki/Definite_clause_grammar) syntax for parsing. Until core.logic gets support for environment trimming this feature should be considered for experimental use only.
 
 ```clj
 (def-->e verb [v]
@@ -106,3 +103,20 @@ core.logic has Prolog-type DCG syntax for parsing:
 
 ;; ([:s [:np [:d the] [:n bat]] [:vp [:v eats] [:np [:d a] [:n cat]]]])
 ```
+
+### Constraint Logic Programming (CLP)
+
+core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, know as CLP(FD).
+
+#### CLP(Tree)
+
+CLP(Tree) is pretty simple and adds only one new operator `!=`. Given two terms the use of the `!=` operator will guarantee that the two terms will never unify, in some sense this is "opposite" of what is provided by the unification operator `==`.
+
+The most straightforward use is to just check that something is not not equal to some other simple value.
+
+```clojure
+(run* [q]
+  (!= q))
+```
+
+#### CLP(FD)
