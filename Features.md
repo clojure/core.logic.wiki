@@ -63,7 +63,7 @@ CLP(Tree) is pretty simple and adds only one new operator `!=`. Given two terms 
 
 The most straightforward use is to just check that something is not not equal to some other simple value.
 
-```clojure
+```clj
 (run* [q]
   (!= q 1)) ; => ((_0 :- (!= _0 1)))
 ```
@@ -72,7 +72,7 @@ The strange return value is what happens when a var that has never been given a 
 
 You can of course use disequality on much more complex terms:
 
-```clojure
+```clj
 (run* [q]
   (fresh [x y]
     (!= [1 x] [y 2])
@@ -120,7 +120,7 @@ Thus you can write the following:
 
 `distinctfd` is a particular useful constraint, it guarantees that all the finite domain variables passed to do not ever take on the same value.
 
-```
+```clj
 (run* [q]
   (fresh [x y]
     (infd x y (interval 1 10))
