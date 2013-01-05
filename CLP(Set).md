@@ -56,7 +56,7 @@ There are many ways to constrain `oset`. If any of the involved vars becomes gro
 
 So we could imagine a series of new domain types to support CLP(Set), similar to how CLP(FD) has a series of data types. These domain types could store the size of the set as well as the remaining vars involved in permutations.
 
-Note we could imagine the most complex case - the cartesian product of two these domains types, i.e.:
+Note we could imagine the most complex case - the cartesian product of two these new set domain types, i.e.:
 
 ```clj
 (unionc seta setb setc)
