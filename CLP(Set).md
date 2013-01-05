@@ -63,3 +63,11 @@ Note we could imagine the most complex case - the cartesian product of two these
 ```
 
 Where `seta` and `setb` are not ground and already have set domains. This will be slow if `setc` reaches reification without `seta` or `setb` becoming ground - and that should be expected.
+
+## CLP(FD) & CLP(Set) Implementation correlation
+
+It seems there will be some deep correlations between CLP(Set) & CLP(FD) at least as far as the nature of the types involved. For example in CLP(FD) we have notion of a singleton domain, i.e. `1`. But this is also the case for a single Clojure set!, it is kind of like a "singleton" set domain, there's only one possibility.
+
+Then we have the more complex set domain type, this is like `IntervalFD`. And finally we have the cartesian products which seems to correspond very closely to `MultiIntervalFD`.
+
+We could easily imagine a unification with a cartesian product of two set domains to propagate size information to the underlying sets. There probably other propagation opportunities that escape me at the moment.
