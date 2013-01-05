@@ -1,5 +1,11 @@
 ## Roadmap
+
 ### Immediate
+* [[Search Customization & Instrumentation]]
+* [[Constraints & Modes]]
+* [[Tabling]]
+
+### Interesting Branches
 * Parallel Execution, [fork-join](http://github.com/clojure/core.logic/tree/fork-join)
   more information [here](http://www.clojure.net/2012/03/26/Messin-with-core.logic/)
 * Fair Conjunction, [fair-conj2](http://github.com/clojure/core.logic/tree/fair-conj2)
