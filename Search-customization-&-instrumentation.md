@@ -10,7 +10,7 @@ The key insight is that search is completely driven by data structures. The prob
   (cut [_]))
 ```
 
-We should of course be skeptical of `commit` and `cut`, perhaps  better to put those in a seperate protocol.
+We should of course be skeptical of `commit` and `cut`, perhaps  better to put those in a separate protocol.
 
 ```clj
 (defprotocl IMKSearch

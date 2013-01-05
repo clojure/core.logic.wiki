@@ -34,6 +34,6 @@ Pruning is used here for performance - this is because only one branch needs to 
 
 ### Constraints
 
-Early performance analysis of the cKanren work revealed that we spend a lot of time looking for root vars. In particular where this hurts is when we run a constraint. A constraint when run will involve a call to `runnable?` as well the actually invocation, and finally a call to `relevant?`. All three of these operations will involve walking vars and domains over and over again. While from a design perspective it's nice to have these concerns seperate, it's a lot of redundant work.
+Early performance analysis of the cKanren work revealed that we spend a lot of time looking for root vars. In particular where this hurts is when we run a constraint. A constraint when run will involve a call to `runnable?` as well the actually invocation, and finally a call to `relevant?`. All three of these operations will involve walking vars and domains over and over again. While from a design perspective it's nice to have these concerns separate, it's a lot of redundant work.
 
 Perhaps it's worth investigating an optimization for people who understand how the cKanren architecture works -provide caching versions of `IRunnable`, `IRelevant`, and constraint invocation. These protocols would look identical to their non-caching counterparts with the addition of a cache argument - a mutable array or something like that. Then in the body of these implementations, implementers can just grab the relevant walked/rooted values/domains etc. immediately out of the cache.
