@@ -1,5 +1,3 @@
-## Notes
-
 Currently if you want search different from miniKanren search, you're out of luck. Jamie Brandon has done some work to make this more flexible but I think we can take it a step further.
 
 The key insight is that search is completely driven by data structures. The problem is that what data structures we produce is hard coded to a particular type, `Substitution`. Instead `Substitution` should contain a new field, call it `st` for "strategy" which is an `ISearch` (a protocol) instance. We could imagine that `ISearch` looks something like the following:

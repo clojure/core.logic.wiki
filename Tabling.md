@@ -1,5 +1,3 @@
-## Notes
-
 The tabling implementation could use some attending to. Currently the tabling implementation generates a lot of redundant information instead of sharing information across tabled calls. For example currently after some calls to a tabled goal - the goal table looks like this:
 
 ```
