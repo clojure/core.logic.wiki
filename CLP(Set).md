@@ -48,7 +48,7 @@ x = :cat,  y = :dog,  z = :bird
 x = :cat,  y = :bird, z = :dog
 ```
 
-We are already getting a taste of things may get exponential very quickly. It seems though in general as the set size becomes larger the permutations are smaller, for example in the case of `#{:cat :dog :bird x y}` we know `z` must be `:cat`.
+We are already getting a taste of how this can get exponential. It seems though in general as the set size becomes larger the permutations are smaller, for example in the case of `#{:cat :dog :bird x y}` we know `z` must be `:cat`.
 
 Still this is work we do not want to do unless we must. So we can take a page out of cKanren's book - we don't actually enumerate these possibilities until right before reification, by delaying this process we hope that we can constraint `oset` enough to eliminate pointless permutations.
 
