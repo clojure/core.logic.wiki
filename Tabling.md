@@ -8,3 +8,5 @@ t = { arg: #{ans0, ans1, ans2, ..., ansN}
 ```
 
 Yuck! :)
+
+It maybe the case that tabling interacts oddly with constraints. In Nada Amin's [TAPL repo](http://github.com/namin/TAPL-in-miniKanren-cKanren-core.logic), the tabled reducer shows the correct results but also shows some spurious contraints. We should investigate.
