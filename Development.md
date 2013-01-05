@@ -4,6 +4,9 @@
 * [[Search Customization & Instrumentation]]
 * [[Constraints & Modes]]
 * [[Tabling]]
+* [[Optimizations]]
+* [[CLP(Set)]]
+* [[CLP(Prob)]]
 
 ### Interesting Branches
 * Parallel Execution, [fork-join](http://github.com/clojure/core.logic/tree/fork-join)
