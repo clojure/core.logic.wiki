@@ -30,7 +30,7 @@ In @timowest's [symbol repo](http://github.com/timowest/symbol) we have the foll
                   ((literalo env form new-env))))) 
 ```
 
-Pruning is used here for performance - this is because only one branch needs to match. But this would be unnecessary if `defne/a/u` intelligently indexed their clauses. We should extend those macros to perform an analysis step so that at runtime if we have a ground term we can make a very efficent call and ignore the other branches.
+Pruning is used here for performance - this is because only one branch needs to match. But this would be unnecessary if `defne/a/u` intelligently indexed their clauses. We should extend those macros to perform an analysis step so that at runtime if we have a (partially) ground term we can make a very efficent call and ignore the other branches.
 
 ### Constraints
 
