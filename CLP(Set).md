@@ -35,7 +35,7 @@ These possibilities look something like this:
 #{:cat :dob :bird x y z}
 ```
 
-So if `oset` ever unifies with a set larger than count 6 or smaller than count 3 we can immediately fail. If `oset` ever unifies with a set of specific size we can discard the other possibilities which are not of that size. Where complications arise is that these 4 possibilities are not enough, each possibility comes along with a permutation of variable assignments.
+So if `oset` ever unifies with a set larger than count 6 or smaller than count 3 we can immediately fail. If `oset` ever unifies with a set of specific size we can discard the other possibilities which are not of that size. Where complications arise is that these possibilities alone are not enough, each possibility comes along with a permutation of variable assignments.
 
 For example for the first case we have the following permutations of variable assignments:
 
