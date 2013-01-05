@@ -1,8 +1,8 @@
 ## Notes
 
-core.logic unfortunately to this day continues to emphasize operating on sequence like data structures due to it's Prolog & Scheme roots. These often leads to much worse performance than one would like. Now that we have constraints it should be possible to write constraint versions of Clojure's functions.
+core.logic unfortunately to this day continues to emphasize operating on sequence-like data structures due to its Prolog & Scheme roots. This often leads to much worse performance than one would like. Now that we have constraints it should be possible to write constraint versions of Clojure functions.
 
-Currently we have a pretty useless experimental `defc` in the master branch. It requires all arguments to be completely ground before it execute. We could imagine a `defc` with support for "mode" declarations.
+Currently we have a pretty useless experimental `defc` in the master branch. It requires all arguments to be completely ground before it executes. What about a `defc` with support for "mode" declarations?
 
 ```clj
 (defc assocc
