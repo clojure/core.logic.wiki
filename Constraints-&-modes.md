@@ -4,9 +4,9 @@ Currently we have a pretty useless experimental `defc` in the master branch. It 
 
 ```clj
 (defc assocc
-  [^:partial m ^:ground k v o]
+  [^partial m ^ground k v o]
   ...
-  [m ^:ground k v ^:partial o]
+  [m ^ground k v ^partial o]
   ...)
 ```
 
