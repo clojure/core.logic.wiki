@@ -64,6 +64,16 @@ Note we could imagine the most complex case - the cartesian product of two these
 
 Where `seta` and `setb` are not ground and already have set domains. This will be slow if `setc` reaches reification without `seta` or `setb` becoming ground - and that should be expected.
 
+## Unification
+
+Consider `oset` from above and the following unification where `p` and `q` are fresh and not equal to `x`, `y`, or `z`:
+
+```clj
+(== oset {:cat p q})
+```
+
+It's clear only the first case applies, the set of size 3. The most efficient thing to do would be to give `p` and `p` delayed domains, as soon as `oset` becomes ground, `p` and `q` take on the values in `oset` except `:cat`. Again we have implicit `distinctfd` consraint betweent `p` and `q`.
+
 ## CLP(FD) & CLP(Set) Implementation correlation
 
 It seems there will be some deep correlations between CLP(Set) & CLP(FD) at least as far as the nature of the types involved. For example in CLP(FD) we have notion of a singleton domain, i.e. `1`. But this is also the case for a single Clojure set!, it is kind of like a "singleton" set domain, there's only one possibility.
