@@ -84,7 +84,7 @@ This means using the above to check for set membership will be an anti-pattern. 
 
 ## Difference & Intersection
 
-Possiblities are the following + variable assignment permutations:
+Possibilities based on the above example are the following + variable assignment permutations:
 
 ```
 #{}
