@@ -74,6 +74,29 @@ Consider `oset` from above and the following unification where `p` and `q` are f
 
 It's clear only the first case applies, the set of size 3. The most efficient thing to do would be to give `p` and `p` delayed domains, as soon as `oset` becomes ground, `p` and `q` take on the values in `oset` except `:cat`. Again we have implicit `distinctfd` consraint betweent `p` and `q`.
 
+Note this means we don't actually implement set unification at all. Rather unification will trigger a constraint on `oset` to which will add a constraint on `p` and `q` that will give them domains of possible values from `oset` excluding `:cat`.
+
+This means using the above to check for set membership will be an anti-pattern. If a user wants to check for the existing of the item `:cat` they should use the much more efficient `memberc` constraint:
+
+```clj
+(memberc oset :cat)
+```
+
+## Difference & Intersection
+
+Possiblities are the following + variable assignment permutations:
+
+```
+#{}
+#{x}
+#{y}
+#{x y}
+#{:cat}
+#{:cat x}
+#{:cat y}
+#{:cat x y}
+```
+
 ## CLP(FD) & CLP(Set) Implementation correlation
 
 It seems there will be some deep correlations between CLP(Set) & CLP(FD) at least as far as the nature of the types involved. For example in CLP(FD) we have notion of a singleton domain, i.e. `1`. But this is also the case for a single Clojure set!, it is kind of like a "singleton" set domain, there's only one possibility.
