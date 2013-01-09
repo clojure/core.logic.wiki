@@ -1,3 +1,5 @@
+* [TAPL in miniKanren](http://github.com/namin/TAPL-in-miniKanren-cKanren-core.logic), exploring type theory
+* [leanTAP](http://github.com/namin/leanTAP), an implementation of alphaLeanTAP
 * [symbol](http://github.com/timowest/symbol), a typed lisp to C++ compiler for audio DSP software
 * [kibit](http://github.com/jonase/kibit), static analysis of Clojure programs
 * [webdriver-logic](http://github.com/semperos/webdriver-logic), automated browser testing
