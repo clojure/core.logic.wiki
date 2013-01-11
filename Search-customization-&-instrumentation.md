@@ -24,16 +24,15 @@ Going down this route would also free us to experiment with instrumenting search
 
 The main thing to be concerned with here is degrading search perfomance, but seeing as it's only one more inline protocol dispatch I'm pretty confident that this can perform well.
 
-
 ## Implementation Ideas
 
-We will leave `ITake` mostly alone for now. We want search to be completely pluggable - so we should remove the monadic terminology entirely from the concrete types. `IConjunct`, `IDisjunct` and `-conjuct`, `-disjunct` might be better names for the protocols. For now it's probably ok if we just implement `IMKPrune` which will require `-commit` and `-cut`. This means that every data structure involved will need to have search information. This means that we probably need a real failure type `Fail`. But that also opens the door for a search strategy which does not discard failures.
+We will leave `ITake` mostly alone for now. We want search to be pluggable - we remove the monadic terminology from the concrete types. `IConjunct`, `IDisjunct` and `-conjuct`, `-disjunct` might be better names. For now it's probably ok if we implement `IMKPrune` which will consist of `-commit` and `-cut`. Obviously then every data structure related to search will need to have strategy information. So, we probably need a real failure type `Fail`. This opens the door for a search strategy which does not discard failures!
 
 `Fail` would contain the failed substitution.
 
-I believe it's enough if the substitution has strategy which is delegated to - this strategy will return data structures `Choice`, `Fail` which themselves will implement the search protocols. One question is thunks. Perhaps we should return these as `Step`.
+I believe it's enough if the substitution has a strategy which is delegated to - this strategy will return data structures `Choice`, `Fail` which themselves will implement the protocols. One question is thunks. Perhaps we should return these as `Step`?
 
-Then say we want to debug failures. We would create a search strategy which does not eliminate them.
+Then say we want to debug failures. We would create a strategy which does not eliminate them.
 
 ```clj
 (-conjuct a-failure g)
@@ -45,7 +44,7 @@ Then say we want to debug failures. We would create a search strategy which does
 (-conjunct (:st a-failure) a-failure)
 ```
 
-This way people can reuse `Fail`. The story is similar for `Choice` and `Step`. This does mean the instance of the search protocols looks like something like the following:
+This way people can reuse `Fail`. The story is similar for `Choice` and `Step`. Then an type implementing the search protocols looks like something like this:
 
 ```clj
 (deftype MKSearch []
@@ -58,6 +57,6 @@ This way people can reuse `Fail`. The story is similar for `Choice` and `Step`. 
       (choice? x) ...)))  
 ```
 
-The approach which is more verbose, but perhaps a bit more flexible / efficient is just for each search strategy to always provide its own types. miniKanren search would involve a very small number of types and implementations so perhaps it not a big deal.
+Perhaps a more flexible / efficient approach is for each search strategy to always provide its own types. miniKanren search would involve a very small number of types and implementations so perhaps it not a big deal.
 
-Also looking again at [Search Combinators](http://arxiv.org/abs/1203.1095), the paper does seem a bit more relevant for the CLP(FD) portion of cKanren. For better or worse we're pretty married to the Prolog w/ rich constarints approach
+Looking again at [Search Combinators](http://arxiv.org/abs/1203.1095), the paper now seems more relevant for the CLP(FD) portion of core.logic. For better or worse we're married to the Prolog w/ rich constraints approach
