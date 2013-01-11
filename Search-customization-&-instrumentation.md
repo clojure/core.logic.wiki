@@ -57,6 +57,6 @@ This way people can reuse `Fail`. The story is similar for `Choice` and `Step`. 
       (choice? x) ...)))  
 ```
 
-Perhaps a more flexible / efficient approach is for each search strategy to always provide its own types. miniKanren search would involve a very small number of types and implementations so perhaps it not a big deal.
+Perhaps a more flexible / efficient approach is for each search strategy to always provide its own types. miniKanren search would involve a very small number of types and implementations so perhaps it's not a big deal.
 
 Looking again at [Search Combinators](http://arxiv.org/abs/1203.1095), the paper now seems more relevant for the CLP(FD) portion of core.logic. For better or worse we're married to the Prolog w/ rich constraints approach
