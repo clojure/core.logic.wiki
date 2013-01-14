@@ -153,6 +153,46 @@ core.logic as of version 0.5.4 supports tabling. Certain kinds of logic programs
 (run* [q] (patho :a q))
 ```
 
+## Nominal Logic Programming
+core.logic as of version 0.8.0 contains an extension package, [core.logic.nominal](https://github.com/clojure/core.logic/wiki/core.logic.nominal), for nominal logic programming. Nominal logic programming makes it easier to write programs that must reason about binding and scope. As an example, substitution can be defined without worrying about variable capture:
+
+```clj
+(defn substo [e new a out]
+  (conde
+    [(== ['var a] e) (== new out)]
+    [(fresh [y]
+       (== ['var y] e)
+       (== ['var y] out)
+       (nom/hash a y))]
+    [(fresh [rator ratorres rand randres]
+       (== ['app rator rand] e)
+       (== ['app ratorres randres] out)
+       (substo rator new a ratorres)
+       (substo rand new a randres))]
+    [(fresh [body bodyres]
+       (nom/fresh [c]
+         (== ['lam (nom/tie c body)] e)
+         (== ['lam (nom/tie c bodyres)] out)
+         (nom/hash c a)
+         (nom/hash c new)
+         (substo body new a bodyres)))]))
+
+(run* [q]
+  (nom/fresh [a b]
+    (substo ['lam (nom/tie a ['app ['var a] ['var b]])]
+            ['var b] a q)))
+;; => [['lam (nom/tie 'a_0 '(app (var a_0) (var a_1)))]]
+
+(run* [q]
+  (nom/fresh [a b]
+    (substo ['lam (nom/tie a ['var b])]
+            ['var a]
+            b
+            q)))
+;; => [['lam (nom/tie 'a_0 '(var a_1))]]
+```
+Find out more about on the [core.logic.nominal wiki page](https://github.com/clojure/core.logic/wiki/core.logic.nominal).
+
 ## Definite Clause Grammars (Experimental)
 
 core.logic has Prolog-type [Definite Clause Grammar](http://http://en.wikipedia.org/wiki/Definite_clause_grammar) syntax for parsing. Until core.logic gets support for environment trimming this feature should be considered for experimental use only.
