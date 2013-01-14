@@ -24,7 +24,7 @@ Like a variable, a _nom_ in the answer is reified to a canonical form, prefixed 
 (is (= (run* [q] (nom/fresh [b] (== b q))) '(a_0)))
 ```
 
-A _binder_ unifies with another binder up to alpha-equivalence.
+A _binder_ unifies with another binder up to [alpha-equivalence](http://en.wikipedia.org/wiki/Lambda_calculus#Alpha_equivalence).
 ```clojure
 (is (= (run* [q] (nom/fresh [a b] (== (nom/tie a a) (nom/tie b b)) '(_0)))))
 (is (= (run* [q] (nom/fresh [a b] (== (nom/tie a b) (nom/tie b b)) ()))))
