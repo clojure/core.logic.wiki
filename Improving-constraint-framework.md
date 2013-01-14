@@ -1,6 +1,6 @@
-We've just eliminated explicit constraint id management from master. The last annoying bit of explicit management foisted on people writing constraint solvers is explicit constraint removal if a constraint is entailed. Related to this annoyance is the performance issues around `relevant?`, `runnable?`, and the actually constraint invocation.
+We've just eliminated explicit constraint id management from master. The last annoying bit of explicit management foisted on people writing constraint solvers is explicit constraint removal if a constraint is entailed. Related to this annoyance is the performance issues around `relevant?`, `runnable?`, and constraint invocation.
 
-The following demonstrates a possible approach that doesn't suffer from these shortcoming.
+A possible approach that addresses the current shortcomings:
 
 ```clj
 (defn !=fdc [u v]
@@ -42,9 +42,9 @@ The following demonstrates a possible approach that doesn't suffer from these sh
     (-watched-stores [this] #{::subst ::fd})))
 ```
 
-Note that `IConstraintStep` allows us to both do the pre-run `-relevant?` check and the `-enforce` step (`invoke` in master) without having to do multiple lookups for var values or domains.
+Note that `IConstraintStep` allows us to both do the pre-run `-relevant?` check and the `-enforce` step (`invoke` in master) without having to do multiple lookups for var values or domains. In master, the same lookups occur up to three times for a runnable & relevant constraint in master when invoked via `run-constraint`.
 
-Also note that we have a new protocol `IEntailed` which takes a map that contains vars that have changed during domain processing. `-relevant?` just delegates to that. This means that prior to running a constraint we'll create a map that stores the changes to the FD domains - this is similar to how to how we track changes during unification. It looks like we can use `IConstraintWatchedStores` to know what changes to track!
+Also note that we have a new protocol `IEntailed` which takes a map that contains vars that have changed during domain processing. `-relevant?` just delegates to that. This means that prior to running a constraint we'll create a map that stores changes to vars - this is similar to how to how we track changes during unification. It looks like we can use `IConstraintWatchedStores` to know what changes to track!
 
 We should look more closely how much constraint definitions will have to change. To reiterate the big benefits:
 
