@@ -79,3 +79,16 @@ What if `x==y`? Let's try it:
 (Note that the duplication of constraints in the answer is just an inefficiency and deciphering inconvenience.) This example reads: `[a] x` and `[b] x` unify if `a#x` and `b#x`. Indeed, `a` cannot appear free in `[a] x` and `b` cannot appear free in `[b] x`.
 
 To summarize the findings from the examples above, nominal unification is specified using nom-swaps and #-constraints.
+
+Two binders `t1` and `t2` unify when either:
+
+* `t1` is `[a] c1`, `t2` is `[a] c2` and `c1` unifies with `c2`
+* `t1` is `[a] c1`, `t2` is `[b] c2`, `a#c2`, and `c1` unifies with the term `c2` with all `a`s and `b`s swapped.
+
+Swapping introduces suspensions, because when we encounter a variable during swapping, we must _delay_ the swap until the variable is bound.
+
+In `core.logic.nominal`, we implement suspensions as constraints. During swapping of `a` and `b`, whenever we encounter a variable `x`, we replace it with a fresh variable `x'` and add the suspension constraint `swap [a b] x' x`. This swap constraint is executed under one of two conditions:
+
+* `x` and `x'` both become bound -- the swapping can resume
+* `x` and `x'` become equal -- we enforce `a#x'` and `b#x'` and drop the swap constraint
+
