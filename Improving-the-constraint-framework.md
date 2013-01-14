@@ -93,7 +93,7 @@ The above outlined approach would benefit FD constraints the most, consider what
                         p))]
               (if p
                 (when-not (empty? p)
-                  ((updatec (-with-prefix this p)) a))
+                  ((updatecg (-with-prefix this p)) a))
                 a))))))
     IConstraintWatchedStores
     (watched-stores [this] #{::subst})))
