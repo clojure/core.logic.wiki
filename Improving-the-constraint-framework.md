@@ -72,9 +72,9 @@ The above outlined approach would benefit FD constraints the most, consider what
     IConstraintOp
     (rator [_] `!=)
     (rands [_] (seq (recover-vars p)))
-    IRelevant
-    (-relevant? [this _ _]
-      (not (empty? p)))
+    IEntailed
+    (-entailed? [this _ _]
+      (empty? p))
     IConstraintStep
     (-step [this s]
       (when (some #(not= (walk s %) %) (recover-vars p))
