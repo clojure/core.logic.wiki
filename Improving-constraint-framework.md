@@ -10,7 +10,7 @@ A possible approach that addresses the current shortcomings:
     (-rator [_] `!=fd)
     (-rands [_] [u v])
     IEntailed
-    (-entailed? [this vs]
+    (-entailed? [this _ vs]
       (disjoint? (get vs u) (get vs v)))
     IConstraintStep
     (-step [this s]
@@ -21,15 +21,13 @@ A possible approach that addresses the current shortcomings:
               sv? (singleton-dom? dv)]
           (and du? dv? (or su? sv?)
             (reify
-              IRelevant
-              (-relevant? [_ s]
-                (not (-entailed? this {:u du :v dv})))
+              IEntailed
+              (-entailed? [_ s]
+                (-entailed? this s {:u du :v dv}))
               IEnforce
               (-enforce [_ s]
                 (cond
                   (and su? sv? (= du dv)) nil
-                  
-                  (disjoint? du dv) ((remcg this) s)
                   
                   su?
                   (when-let [vdiff (difference dv du)]
