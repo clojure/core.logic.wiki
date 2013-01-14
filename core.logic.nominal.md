@@ -1,8 +1,10 @@
+Nominal logic programming is particularly suited for writing operational semantics, type inferencers, and other programs that must reason about scope and binding.
+
 `core.logic.nominal` extends `core.logic` with three primitives for nominal logic programming: `fresh`, `hash` and `tie`. `fresh` introduces new _noms_, `hash` constraints a nom to be free in a term, and `tie` constructs a _binder_: a term in which a given nom is bound.
 
-## Examples
+## Basics
 
-For these examples, set your namespace as follows:
+For these snippets, set your namespace as follows:
 ```clojure
 (ns nominal-tutorial
   (:refer-clojure :exclude [==])
@@ -24,7 +26,7 @@ Like a variable, a _nom_ in the answer is reified to a canonical form, prefixed 
 (is (= (run* [q] (nom/fresh [b] (== b q))) '(a_0)))
 ```
 
-A _binder_ unifies with another binder up to [alpha-equivalence](http://en.wikipedia.org/wiki/Lambda_calculus#Alpha_equivalence).
+A _binder_ unifies with another binder up to [alpha-equivalence](http://en.wikipedia.org/wiki/Lambda_calculus#Alpha_equivalence):
 ```clojure
 (is (= (run* [q] (nom/fresh [a b] (== (nom/tie a a) (nom/tie b b)) '(_0)))))
 (is (= (run* [q] (nom/fresh [a b] (== (nom/tie a b) (nom/tie b b)) ()))))
@@ -50,3 +52,30 @@ For simplicity, we only reify _#_ constraints when its nom and variables are rei
 ```clojure
 (is (= (run* [q] (fresh [x y] (nom/fresh [a b] (nom/hash a [x y b])))) '(_0)))
 ```
+
+## Under the leaky hood
+
+Nominal unification equates alpha-equivalent binders. How does it work when binders of distinct noms contain variables? Let's try it:
+```clojure
+(is (= (run* [q]
+         (fresh [x y]
+           (nom/fresh [a b]
+             (== (nom/tie a x) (nom/tie b y))
+             (== [a b x y] q))))
+      '(([a_0 a_1 _2 _3] :- a_1#_2 (swap [a_0 a_1] _3 _2)))))
+```
+This example reads: `[a] x` and `[b] y` unify when `a#y` and `swap [a b] x y`. The `swap [a b] x y` constraint represents a _suspension_: once `x` and `y` are bound, we want to check that `x` unifies with `y` after swapping all `a`s and `b`s symmetrically at once. The `a#y` constraint ensures that since `a` cannot appear free in `[a] x`, `a` should not appear free in `[b] y`. Symmetrically, we could have used `b#x` instead. This # constraint prevents unifying `[a] b` with `[b] a`, while swapping enables unifying `[a] a` with `[b] b`.
+
+What if `x==y`? Let's try it:
+```
+(is (= (run* [q]
+         (fresh [x y]
+           (nom/fresh [a b]
+             (== (nom/tie a x) (nom/tie b y))
+             (== [a b x y] q)
+             (== x y))))
+      '(([a_0 a_1 _2 _2] :- a_1#_2 a_0#_2 a_1#_2 a_0#_2 a_1#_2))))
+```
+(Note that the duplication of constraints in the answer is just an inefficiency and deciphering inconvenience.) This example reads: `[a] x` and `[b] x` unify if `a#x` and `b#x`. Indeed, `a` cannot appear free in `[a] x` and `b` cannot appear free in `[b] x`.
+
+To summarize the findings from the examples above, nominal unification is specified using nom-swaps and #-constraints.
