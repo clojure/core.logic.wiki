@@ -191,7 +191,7 @@ core.logic as of version 0.8.0 contains an extension package, [core.logic.nomina
             q)))
 ;; => [['lam (nom/tie 'a_0 '(var a_1))]]
 ```
-Find out more about on the [core.logic.nominal wiki page](https://github.com/clojure/core.logic/wiki/core.logic.nominal).
+Find out more on the [core.logic.nominal wiki page](https://github.com/clojure/core.logic/wiki/core.logic.nominal).
 
 ## Definite Clause Grammars (Experimental)
 
