@@ -58,20 +58,20 @@ The above outlined approach would benefit FD constraints the most, consider what
 (defn !=c [p]
   (reify
     ITreeConstraint
-    (tree-constraint? [_] true)
+    (-tree-constraint? [_] true)
     IPrefix
-    (prefix [_] p)
+    (-prefix [_] p)
     IWithPrefix
-    (with-prefix [_ p] (!=c p))
+    (-with-prefix [_ p] (!=c p))
     IReifiableConstraint
-    (reifyc [this v r a]
+    (-reifyc [this v r a]
       (let [p* (-reify a (map (fn [[lhs rhs]] `(~lhs ~rhs)) p) r)]
         (if (empty? p*)
           '()
           `(~'!= ~@p*))))
     IConstraintOp
-    (rator [_] `!=)
-    (rands [_] (seq (recover-vars p)))
+    (-rator [_] `!=)
+    (-rands [_] (seq (recover-vars p)))
     IEntailed
     (-entailed? [this _ _]
       (empty? p))
@@ -96,5 +96,5 @@ The above outlined approach would benefit FD constraints the most, consider what
                   ((updatecg (-with-prefix this p)) a))
                 a))))))
     IConstraintWatchedStores
-    (watched-stores [this] #{::subst})))
+    (-watched-stores [this] #{::subst})))
 ```
