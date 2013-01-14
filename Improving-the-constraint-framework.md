@@ -49,3 +49,52 @@ We should look more closely how much constraint definitions will have to change.
 * No more explicit removal of constraints
 * Better approach to avoiding multiple var / domain lookups
 * Better pre/post entailment checking story
+
+### Other Constraints
+
+The above outlined approach would benefit FD constraints the most, consider what `!=` would like look:
+
+```clj
+(defn !=c [p]
+  (reify
+    ITreeConstraint
+    (tree-constraint? [_] true)
+    IPrefix
+    (prefix [_] p)
+    IWithPrefix
+    (with-prefix [_ p] (!=c p))
+    IReifiableConstraint
+    (reifyc [this v r a]
+      (let [p* (-reify a (map (fn [[lhs rhs]] `(~lhs ~rhs)) p) r)]
+        (if (empty? p*)
+          '()
+          `(~'!= ~@p*))))
+    IConstraintOp
+    (rator [_] `!=)
+    (rands [_] (seq (recover-vars p)))
+    IRelevant
+    (-relevant? [this _ _]
+      (not (empty? p)))
+    IConstraintStep
+    (-step [this s]
+      (when (some #(not= (walk s %) %) (recover-vars p))
+        (reify
+          IEnforce
+          (-enforce [_ s]
+            (let [p (loop [sp (seq p) p p]
+                      (if sp
+                        (let [[x v] (first sp)
+                              xv (walk* a x)
+                              vv (walk* a v)]
+                          (cond
+                            (= xv vv) (recur (next sp) (dissoc p x))
+                            (nil? (unify a xv vv)) nil
+                            :else (recur (next sp) (assoc (dissoc p x) xv vv))))
+                        p))]
+              (if p
+                (when-not (empty? p)
+                  ((updatec (-with-prefix this p)) a))
+                a))))))
+    IConstraintWatchedStores
+    (watched-stores [this] #{::subst})))
+```
