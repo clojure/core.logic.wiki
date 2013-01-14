@@ -1,6 +1,7 @@
 ## Roadmap
 
 ### Immediate
+* [[Improving Constraint Framework]]
 * [[Search Customization & Instrumentation]]
 * [[Constraints & Modes]]
 * [[Tabling]]
