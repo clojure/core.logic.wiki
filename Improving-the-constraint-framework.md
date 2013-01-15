@@ -104,7 +104,7 @@ Note in this case we don't need a different `-entailed?` for pre and post run ch
 
 ## Disjunctive Constraints
 
-Disequality is a disjunctive constraint. Currently our disequality implementation involves a lot of ugliness because we cannot express disjunctive constraints in the current framework - only conjuctive constraints. We would like to able to express that some constraint is satisfied if even one of its subconstraints is satisfied. At the same time we would like to be able to reify disequality in a straightforward manner.
+Disequality is a disjunctive constraint. Currently our disequality implementation involves some ugliness and inefficiency because we cannot express disjunctive constraints in the current framework - only conjuctive constraints. We would like to express that some constraint is satisfied if even one of its subconstraints is satisfied. At the same time we would still like to reify disequality constraints in a straightforward manner.
 
 ## Subsumed Constraints
 
@@ -116,4 +116,4 @@ If we gave each constraint an identifier we could know if a constraint is alread
 
 `+fd` here is a symbol and `x`, `y`, `z` are root vars. The constraint store could have a new field which simply stores this representation in a Clojure set.
 
-Perhaps this system is good enough for disequality constraints since we'll be storing the subconstraints?
+Perhaps this system is good enough for disequality constraint subsumption since we'll be storing the subconstraints? If so we could avoid normalizing disequality constraints in the constraint store.
