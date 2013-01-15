@@ -1,3 +1,7 @@
+Now that we've lived with the constraint framework for eight months there are some clearer paths towards improvement.
+
+## Explicit constraint removal, and redundant var walking
+
 We've just eliminated explicit constraint id management from master. The last annoying bit of explicit management foisted on people writing constraint solvers is explicit constraint removal if a constraint is entailed. Related to this annoyance is the performance issues around `relevant?`, `runnable?`, and constraint invocation.
 
 A possible approach that addresses the current shortcomings:
