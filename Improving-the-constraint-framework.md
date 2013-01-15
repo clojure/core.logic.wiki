@@ -54,6 +54,8 @@ We should look more closely how much constraint definitions will have to change.
 * Better approach to avoiding multiple var / domain lookups
 * Better pre/post entailment checking story
 
+An open question - what will happen when a constraint gets queued, runs, and yet changes nothing? We should probably add the vars even if they don't trigger other constriants.
+
 ### Other Constraints
 
 The above outlined approach would benefit FD constraints the most, consider what `!=` would like look:
@@ -97,3 +99,6 @@ The above outlined approach would benefit FD constraints the most, consider what
     IConstraintWatchedStores
     (-watched-stores [this] #{::subst})))
 ```
+
+Note in this case we don't need a different `-entailed?` for pre and post run checks.
+
