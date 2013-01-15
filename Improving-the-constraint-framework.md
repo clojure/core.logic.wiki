@@ -58,11 +58,6 @@ The above outlined approach would benefit FD constraints the most, consider what
 (defn !=c [p]
   (reify
     ITreeConstraint
-    (-tree-constraint? [_] true)
-    IPrefix
-    (-prefix [_] p)
-    IWithPrefix
-    (-with-prefix [_ p] (!=c p))
     IReifiableConstraint
     (-reifyc [this v r a]
       (let [p* (-reify a (map (fn [[lhs rhs]] `(~lhs ~rhs)) p) r)]
@@ -93,7 +88,7 @@ The above outlined approach would benefit FD constraints the most, consider what
                         p))]
               (if p
                 (when-not (empty? p)
-                  ((updatecg (-with-prefix this p)) a))
+                  ((updatecg (with-meta (!=c p) (meta this)) a))
                 a))))))
     IConstraintWatchedStores
     (-watched-stores [this] #{::subst})))
