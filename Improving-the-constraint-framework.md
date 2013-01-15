@@ -102,3 +102,6 @@ The above outlined approach would benefit FD constraints the most, consider what
 
 Note in this case we don't need a different `-entailed?` for pre and post run checks.
 
+## Disjunctive Constraints
+
+Disequality is a disjunctive constraint. Currently our disequality implementation involves a lot of ugliness because we cannot express disjunctive constraints in the current framework - only conjuctive constraints. We would like to able to express that some constraint is satisfied if even one of its subconstraints is satisfied. At the same time we would like to be able to reify disequality in a straightforward manner.
