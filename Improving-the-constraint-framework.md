@@ -19,11 +19,9 @@ A possible approach that addresses the current shortcomings:
     IConstraintStep
     (-step [this s]
       (let-dom s [u du v dv]
-        (let [du? (domain? du)
-              su? (singleton-dom? du)
-              dv? (domain? dv)
+        (let [su? (singleton-dom? du)
               sv? (singleton-dom? dv)]
-          (and du? dv? (or su? sv?)
+          (and (domain? du) (domain? dv) (or su? sv?)
             (reify
               IEntailed
               (-entailed? [_ s]
@@ -61,6 +59,18 @@ An open question - what will happen when a constraint gets queued, runs, and yet
 The above outlined approach would benefit FD constraints the most, consider what `!=` would like look:
 
 ```clj
+(defn new-prefix [p a]
+  (loop [sp (seq p) p p]
+    (if sp
+      (let [[x v] (first sp)
+            xv (walk* a x)
+            vv (walk* a v)]
+        (cond
+          (= xv vv) (recur (next sp) (dissoc p x))
+          (nil? (unify a xv vv)) nil
+          :else (recur (next sp) (assoc (dissoc p x) xv vv))))
+      p)))
+
 (defn !=c [p]
   (reify
     ITreeConstraint
@@ -82,16 +92,7 @@ The above outlined approach would benefit FD constraints the most, consider what
         (reify
           IEnforce
           (-enforce [_ s]
-            (let [p (loop [sp (seq p) p p]
-                      (if sp
-                        (let [[x v] (first sp)
-                              xv (walk* a x)
-                              vv (walk* a v)]
-                          (cond
-                            (= xv vv) (recur (next sp) (dissoc p x))
-                            (nil? (unify a xv vv)) nil
-                            :else (recur (next sp) (assoc (dissoc p x) xv vv))))
-                        p))]
+            (let [p (new-prefix p s)]
               (if p
                 (when-not (empty? p)
                   ((updatecg (with-meta (!=c p) (meta this)) a))
