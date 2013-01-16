@@ -85,7 +85,9 @@ This means something slightly different than what you might think at first glanc
 
 core.logic now has useful operators for constraint logic programming over finite domains, that is postitive integers. Prior to these additions arithmetic often required copious use of `project` making these core.logic programs non-relational.
 
-core.logic include the following CLP(FD) operators in the `clojure.core.logic.fd` namespace: `+`, `-`, `*`, `quot`, `==`, `!=`, `<`, `<=`, `>`, `>=`, and `distinct`. In order for logic vars to be used with these operators a domain must be declared.
+core.logic include the following CLP(FD) operators in the `clojure.core.logic.fd` namespace: `+`, `-`, `*`, `quot`, `==`, `!=`, `<`, `<=`, `>`, `>=`, and `distinct`. The following examples assume that you've required the `clojure.core.logic.fd` namespace and aliased it to `fd`.
+
+In order to use these finite domain operators on logic vars, domains must be declared with `fd/in`.
 
 ```clj
 (run* [q]
@@ -104,7 +106,7 @@ A fairly simple example that quickly reveals how interesting this functionality 
 
 Also included is a macro for writing equations to eliminate the tedium that arises from entering in constraint operations in terms of only two or three arguments, there are no variadic CLP(FD) operators as of yet. Even if there were you still need to create fresh transient intermediate vars to communicate between the various operators.
 
-Enter `eqfd`. `eqfd` is a macro that allows you to write arithmetic expressions in normal Lisp syntax which will be expanded into the appropriate series of CLP(FD) operators. It will create the transient intermediate vars for you and domain inference will be applied.
+Enter `fd/eq`. `fd/eq` is a macro that allows you to write arithmetic expressions in normal Lisp syntax which will be expanded into the appropriate series of CLP(FD) operators. It will create the transient intermediate vars for you and domain inference will be applied.
 
 Thus you can write the following:
 
