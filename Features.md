@@ -85,11 +85,11 @@ This means something slightly different than what you might think at first glanc
 
 core.logic now has useful operators for constraint logic programming over finite domains, that is postitive integers. Prior to these additions arithmetic often required copious use of `project` making these core.logic programs non-relational.
 
-core.logic include the following CLP(FD) operators: `+fd`, `-fd`, `*fd`, `quotfd`, `=fd`, `!=fd`, `<fd`, `<=fd`, `>fd`, `>=fd`, and `distinctfd`. In order for logic vars to be used with these operators a domain must be declared.
+core.logic include the following CLP(FD) operators in the `clojure.core.logic.fd` namespace: `+`, `-`, `*`, `quot`, `==`, `!=`, `<`, `<=`, `>`, `>=`, and `distinct`. In order for logic vars to be used with these operators a domain must be declared.
 
 ```clj
 (run* [q]
-  (infd q (interval 1 5))) ; => (1 2 3 4 5)
+  (fd/in q (fd/interval 1 5))) ; => (1 2 3 4 5)
 ```
 
 A fairly simple example that quickly reveals how interesting this functionality is:
@@ -97,8 +97,8 @@ A fairly simple example that quickly reveals how interesting this functionality 
 ```clj
 (run* [q]
   (fresh [x y]
-    (infd x y (interval 1 10))
-    (+fd x y 10)
+    (fd/in x y (fd/interval 1 10))
+    (fd/+ x y 10)
     (== q [x y]))) ; => ([1 9] [2 8] [3 7] [4 6] [5 5] [6 4] [7 3] [8 2] [9 1])
 ```
 
@@ -111,21 +111,21 @@ Thus you can write the following:
 ```clj
 (run* [q]
   (fresh [x y]
-    (infd x y (interval 0 9))
-    (eqfd
+    (fd/in x y (fd/interval 0 9))
+    (fd/eq
       (= (+ x y) 9)
       (= (+ (* x 2) (* y 4)) 24))
     (== q [x y])))
 ```
 
-`distinctfd` is a particular useful constraint, it guarantees that all the finite domain variables passed to do not ever take on the same value.
+`distinct` is a particular useful constraint, it guarantees that all the finite domain variables passed to do not ever take on the same value.
 
 ```clj
 (run* [q]
   (fresh [x y]
     (infd x y (interval 1 10))
     (+fd x y 10)
-    (distinctfd [x y])
+    (fd/distinct [x y])
     (== q [x y]))) ; => ([1 9] [2 8] [3 7] [4 6] [6 4] [7 3] [8 2] [9 1])
 ```
 
