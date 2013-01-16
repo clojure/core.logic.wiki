@@ -123,8 +123,8 @@ Thus you can write the following:
 ```clj
 (run* [q]
   (fresh [x y]
-    (infd x y (interval 1 10))
-    (+fd x y 10)
+    (fd/in x y (fd/interval 1 10))
+    (fd/+ x y 10)
     (fd/distinct [x y])
     (== q [x y]))) ; => ([1 9] [2 8] [3 7] [4 6] [6 4] [7 3] [8 2] [9 1])
 ```
