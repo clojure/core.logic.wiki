@@ -34,7 +34,8 @@
 ```clj
 (ns sudoku
   (:refer-clojure :exclude [==])
-  (:use clojure.core.logic))
+  (:use clojure.core.logic)
+  (:require [clojure.core.logic.fd :as fd]))
 
 (defn get-square [rows x y]
   (for [x (range x (+ x 3))
@@ -52,7 +53,7 @@
     succeed))
 
 (defn sudokufd [hints]
-  (let [vars (repeatedly 81 lvar) 
+  (let [vars (repeatedly 81 lvar)
         rows (->> vars (partition 9) (map vec) (into []))
         cols (apply map vector rows)
         sqs  (for [x (range 0 9 3)
@@ -60,11 +61,11 @@
                (get-square rows x y))]
     (run 1 [q]
       (== q vars)
-      (everyg #(infd % (domain 1 2 3 4 5 6 7 8 9)) vars)
+      (everyg #(fd/in % (fd/domain 1 2 3 4 5 6 7 8 9)) vars)
       (init vars hints)
-      (everyg distinctfd rows)
-      (everyg distinctfd cols)
-      (everyg distinctfd sqs))))
+      (everyg fd/distinct rows)
+      (everyg fd/distinct cols)
+      (everyg fd/distinct sqs))))
 ```
 ### A type inferencer for the simply typed lambda calculus
 
