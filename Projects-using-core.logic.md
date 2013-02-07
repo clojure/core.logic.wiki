@@ -1,3 +1,4 @@
+* [parsing-packet-with-logic](http://github.com/tgk/parsing-packet-with-logic) Erlang style packet pattern matching
 * [maze.logic](http://github.com/bloat/maze.logic), solving mazes with core.logic 
 * [TAPL in miniKanren](http://github.com/namin/TAPL-in-miniKanren-cKanren-core.logic), exploring type theory
 * [leanTAP](http://github.com/namin/leanTAP), an implementation of alphaLeanTAP, a theorem prover
