@@ -19,3 +19,7 @@ a domain exists on one or the other term, a domain constraint is
 applied to one, the other term, or both terms. the `-suspc` constraint
 watches both terms to see if one the terms is ground or if the finite
 domains between the two terms are no longer equal.
+
+For entanglement to work we need to merge the var's doms with all of
+the doms of the other entangled vars. We also need to have all the
+vars have the same set of constraints in the constraint store.
