@@ -16,4 +16,6 @@ one var must be applied to another.
 
 Currently in the nominal work there is a bit of quick fix to ensure that if
 a domain exists on one or the other term, a domain constraint is
-applied to one, the other term, or both terms.
+applied to one, the other term, or both terms. the `-suspc` constraint
+watches both terms to see if one the terms is ground or if the finite
+domains between the two terms are no longer equal.
