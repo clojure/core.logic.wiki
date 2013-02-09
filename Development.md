@@ -4,6 +4,7 @@
 * [[Improving the Constraint Framework]]
 * [[Search Customization & Instrumentation]]
 * [[Constraints & Modes]]
+* [[Entanglement]]
 * [[Tabling]]
 * [[Optimizations]]
 * [[CLP(Set)]]
