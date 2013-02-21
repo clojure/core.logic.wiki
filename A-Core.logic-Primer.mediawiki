@@ -69,7 +69,7 @@ what values of the variables satisfy the constraints.
 
 Many functions that we'll discuss that are used with core.logic (such as membero) are somewhat special - in fact they have little meaning outside of run/run*. In order to differentiate these special functions (relations) from regular Clojure functions, we often append an "o", "e", "u", or "a". These may seem strange at first- but rest assured, as you delve further into core.logic you'll find that it's convenient to mix  functional programming with logic programming and the naming convention simplifies reading more sophisticated core.logic programs.
 
-= How its done =
+= How it’s done =
 We now explore each of these concepts further to develop a better understanding.
 
 == More on Logic Variables ==
