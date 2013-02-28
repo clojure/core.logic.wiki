@@ -353,8 +353,8 @@ the usual structure as it reminds us of cond, but don't be misled:
 returns (). If you expect conde to produce the same results as cond,
 your thought process might incorrectly lead you to assume that this
 will return (1). While following from a seemingly logical set of premises,
-it is essential to understand that this is patently wrong - each goal in
-a conde clause is _composed in conjunction_. Since it is not possible for
+it is essential to understand that this is patently wrong &mdash; each goal in
+a conde clause is ''composed in conjunction''. Since it is not possible for
 q to be 2 and 1 at the same time, the clause fails, and hence conde fails.
 Without a possibility of success, q returns the value ().
 
