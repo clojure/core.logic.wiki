@@ -17,15 +17,15 @@ Consider the following:
  x 1 y 1 z 1}
 ```
 
-Where 0 points to the set `#{a b c}` and 1 points to the set `#{x y
-z}`. No imagine that `a` and `x` become entangled. We can merge the
-two sets and add a new entry `2`. `0` will now point to `2` and `1`
+Where `0` points to the eset `#{a b c}` and 1 points to the eset `#{x
+y z}`. Now imagine that `a` and `x` become entangled. We can merge the
+two esets and add a new entry `2`. `0` will now point to `2` and `1`
 will also point to `2`.
 
 We could imagine another eset `#{p q r}` where the vars point to
 `3`. If `p` becomes entangled with `a` then we just need to merge the
 contents of `2` with `3` and add a new entry `4`. We can then delete
-`2` and the value stored there and repoint `0` to `4` and `1` to `4`
+`2` and the eset stored there and repoint `0` to `4` and `1` to `4`
 and `3` to `4`.
 
 The cost of updates grow with the number of esets that must be
