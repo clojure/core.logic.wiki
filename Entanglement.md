@@ -1,25 +1,15 @@
-The nominal logic work currently needs far too much access to
-implementation details in order to integrate well with the finite
-domain portion of the library. Moreover the finite domain functionality
-is just one instance of an extension that needs to deal with logic
-vars that may take a domain of values - CLP(Set) for example, or more
-ambitiously CLP(EDN).
+The entanglement implementation in master is exponential since we
+store eset information directly on the var. So if you have 9 vars in
+an entangled var set (eset) one call to `update-dom` will trigger a
+lot of unnecessary computation.
 
-The issue is that nominal logic needs to create a var that will be
-swapped with original - but this var must retain all the
-properties and constraints of the original.
+A better implementation would store entangled var sets elsewhere. Then
+we have to consider data structure representation. We can't quite do
+what we do with the constraint store becaues of two vars that belong
+to two different esets become entangle we need to merge the esets
+together. This means a lot more updating that we have to do with the
+constraint store. We could maybe represent merges by changing the
+graph? If there are many merges than lookup would be slow.
 
-One way to eliminate any knowledge of other constraint domains from
-the nominal support would be some notion of var
-"entanglement". That is any domain or constraint that is applied to
-one var must be applied to another.
-
-Currently in the nominal work there is a bit of quick fix to ensure that if
-a domain exists on one or the other term, a domain constraint is
-applied to one, the other term, or both terms. the `-suspc` constraint
-watches both terms to see if one the terms is ground or if the finite
-domains between the two terms are no longer equal.
-
-For entanglement to work we need to merge the var's doms with all of
-the doms of the other entangled vars. We also need to have all the
-vars have the same set of constraints in the constraint store.
+We should examine nominal quines to see exactly what happens to
+esets. We already now they grown large quickly.
