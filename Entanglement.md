@@ -13,7 +13,8 @@ two lookups.
 Consider the following:
 
 ```clj
-{a 0 b 0 c 0 x 1 y 1 z 1}
+{a 0 b 0 c 0
+ x 1 y 1 z 1}
 ```
 
 Where 0 points to the set `#{a b c}` and 1 points to the set `#{x y
