@@ -187,3 +187,33 @@ the body of each clause:
 
 We are now very close the concision of the alphaProlog program. A
 preprocessing pass seems more appealing then `letsyn` at the moment.
+
+What follows is a sketch of what the preprocessor api and extension
+looks like.
+
+```clojure
+(defmethod parse 'unquote
+  [env sym]
+  {:env (update-in env [:scope :fresh] conj nom)
+   :form `(nom/tie ~nom ~(parse body)})
+
+(defmethod parse :default
+  [env [nom body]]
+  {:env (update-in env [:scope :nom] conj nom)
+   :form `(nom/tie ~nom ~(parse body)})
+
+(defmethod parse '\
+  [env [nom body]]
+  {:env (update-in env [:noms] conj nom)
+   :form `(nom/tie ~nom ~(parse body)})
+
+(defmethod emit-scope [:scope :fresh]
+  [vs body]
+  `(clojure.core.logic/fresh [~@vs]
+     ~body))
+
+(defmethod emit-scope [:scope :nom]
+  [vs body]
+  `(clojure.core.logic.nominal/fresh [~@vs]
+     ~body))
+```
