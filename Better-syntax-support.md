@@ -195,12 +195,12 @@ looks like.
 (defmethod parse 'unquote
   [env sym]
   {:env (update-in env [:scope :fresh] conj nom)
-   :form `(nom/tie ~nom ~(parse body)})
+   :form sym})
 
 (defmethod parse :default
-  [env [nom body]]
-  {:env (update-in env [:scope :nom] conj nom)
-   :form `(nom/tie ~nom ~(parse body)})
+  [env [x & xs]]
+  {:env env
+   :form `('~x ~@(map parse xs))})
 
 (defmethod parse '\
   [env [nom body]]
