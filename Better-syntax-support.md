@@ -117,34 +117,34 @@ following:
   (['(par ~p1 ~p2) _ '(par ~p1 ~q2)] (stepo p2 a q2))
   (['(par ina ~q) 'tau_a _])
   (['(par ~q ina) 'tau_a _])
-  (['(par ~p1 ~p2) 'tau_a '(res (nom/tie n (par ~q1 ~q2)))]
-     (letsyn [t0 (nom/tie n (in_a ~x ~n))
-              t1 (nom/tie n ~q1)
-              t2 (nom/tie n (out_a ~x ~n))
-              t3 (nom/tie n ~q2)]
+  (['(par ~p1 ~p2) 'tau_a '(res (\n n (par ~q1 ~q2)))]
+     (letsyn [t0 (\ n (in_a ~x ~n))
+              t1 (\ n ~q1)
+              t2 (\ n (out_a ~x ~n))
+              t3 (\ n ~q2)]
        (stepo' p1 t0 t1)
        (stepo' p2 t2 t3)))
-  (['(par ~p1 ~p2) 'tau_a '(res (nom/tie ~(nom n) (par ~q1 ~q2)))]
-     (letsyn [t0 (nom/tie n (out_a ~x ~n))
-              t1 (nom/tie n ~q1)
-              t2 (nom/tie n (in_a ~x ~n))
-              t3 (nom/tie n ~q2)]
+  (['(par ~p1 ~p2) 'tau_a '(res (\ n (par ~q1 ~q2)))]
+     (letsyn [t0 (\ n (out_a ~x ~n))
+              t1 (\ n ~q1)
+              t2 (\ n (in_a ~x ~n))
+              t3 (\ n ~q2)]
        (stepo' p1 t0 t1)
        (stepo' p2 t2 t3)))
-  (['(res (nom/tie n p0)) _ '(res (nom/tie n q0))]
+  (['(res (nom/tie n p0)) _ '(res (\ n q0))]
      (stepo p0 a q0)
      (nom/hash n a))
   (['(out ~x ~y ~q) '(out_a ~x ~y) _])
   (['(par ~p1 ~p2) 'tau_a '(par ~r1 ~q1)]
-     (letsyn [t0 (nom/tie y (in_a ~x ~y))
-              t1 (nomt/tie y ~q1)
+     (letsyn [t0 (\ y (in_a ~x ~y))
+              t1 (\ y ~q1)
               t2 (out_a ~x ~z)]
        (stepo' p1 t0 t1)
        (stepo p2 t2 q2)
        (renameo y z q1 r1)))
   (['(par ~p1 ~p2) 'tau_a '(par ~q1 ~r2)]
-     (letsyn [t0 (nom/tie y (in_a ~x ~y))
-              t1 (nom/tie y ~q2)
+     (letsyn [t0 (\ y (in_a ~x ~y))
+              t1 (\ y ~q2)
               t2 (out_a ~x ~z)]
        (stepo' p2 t0 t1)
        (stepo p1 t2 q1)
@@ -152,3 +152,37 @@ following:
 ```
 
 This begins to approach the brevity and clarity of the alphaProlog implementation.
+
+An even more radical step would be to support a preprocess phase on
+the body of each clause:
+
+```clojure
+(defne stepo [p a q]
+  (['(tau ~q) 'tau_a _])
+  (['(sum ~p1 ~p2)] (stepo p1 a q))
+  (['(par ~p1 ~p2)] (stepo p2 a q))
+  (['(par ~p1 ~p2) _ '(par ~q1 ~p2)] (stepo p1 a q1))
+  (['(par ~p1 ~p2) _ '(par ~p1 ~q2)] (stepo p2 a q2))
+  (['(par ina ~q) 'tau_a _])
+  (['(par ~q ina) 'tau_a _])
+  (['(par ~p1 ~p2) 'tau_a '(res (\ n (par ~q1 ~q2)))]
+   (stepo' p1 (\ n (in_a ~x ~n)) (\ n ~q1))
+   (stepo' p2 (\ n (out_a ~x ~n)) (\ n ~q2)))
+  (['(par ~p1 ~p2) 'tau_a '(res (\ n (par ~q1 ~q2)))]
+   (stepo' p1 (\ n (out_a ~x ~n)) (\ n ~q1))
+   (stepo' p2 (\ n (in_a ~x ~n)) (\ n ~q2)))
+  (['(res (nom/tie n p0)) _ '(res (\ n q0))]
+     (stepo p0 a q0)
+     (nom/hash n a))
+  (['(out ~x ~y ~q) '(out_a ~x ~y) _])
+  (['(par ~p1 ~p2) 'tau_a '(par ~r1 ~q1)]
+   (stepo' p1 (\ y (in_a ~x ~y)) (\ y ~q1))
+   (stepo p2 (out_a ~x ~z) q2)
+   (renameo y z q1 r1))
+  (['(par ~p1 ~p2) 'tau_a '(par ~q1 ~r2)]
+   (stepo' p2 (\ y (in_a ~x ~y)) (\ y ~q2))
+   (stepo p1 (out_a ~x ~z) q1)
+   (renameo y z q2 r2)))
+```
+
+Now we are very close the concision of the alphaProlog program.
