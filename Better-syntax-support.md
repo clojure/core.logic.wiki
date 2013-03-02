@@ -97,11 +97,13 @@ following
          (renameo y z q2 r2)))]))
 ```
 
-This can be clean up with the `defne` pattern matching syntax but it
-is not enough. Something which could take it further would be support
-for a `letsyn` macro which supports some of the same behavior as
-`defne`. In order for this to really work for `letfn` and `defne`
-should support simple extensible parsing.
+This is nearly twice as much code as the equivalent alphaProlog!
+
+While it can be partially cleaned up with the `defne` pattern matching
+sugar, something more is necessray. We should perhaps provide a
+`letsyn` macro which delivers the intelligent handling of unquoted
+vars. Both `letfn` and `defne` should support simple extensible
+parsing.
 
 A cleaned up pi-calculus step relation might look something like the
 following:
