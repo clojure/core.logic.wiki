@@ -185,4 +185,5 @@ the body of each clause:
    (renameo y z q2 r2)))
 ```
 
-Now we are very close the concision of the alphaProlog program.
+We are now very close the concision of the alphaProlog program. A
+preprocessing pass seems more appealing then `letsyn` at the moment.
