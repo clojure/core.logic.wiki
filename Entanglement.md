@@ -5,7 +5,7 @@ of unnecessary computation.
 
 A better implementation would store entangled var sets elsewhere. Then
 we have to consider data structure representation. We can't quite do
-what we do with the constraint store becaues if two vars that belong
+what we do with the constraint store because if two vars that belong
 to two different esets become entangled we need to merge the esets
 together. However we can make it work so that we never do more than
 two lookups.
