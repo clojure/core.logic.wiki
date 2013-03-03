@@ -30,6 +30,8 @@ step (par (P,Q)) tau_a (par (P',Q''))  :-
 step (rep P) A P' :- step (par (P, (rep P))) A P'.
 ```
 
+This 21 lines of code not counting the blank lines.
+
 Nada Amin's translation to core.logic currently looks like the
 following
 
@@ -97,7 +99,7 @@ following
          (renameo y z q2 r2)))]))
 ```
 
-This is nearly twice as much code as the equivalent alphaProlog!
+This is 60 lines of code, nearly 3X more than alphaProlog!
 
 While it can be partially cleaned up with the `defne` pattern matching
 sugar, something more is necessray. We should perhaps provide a
@@ -151,7 +153,7 @@ following:
        (renameo y z q2 r2))))
 ```
 
-This begins to approach the brevity and clarity of the alphaProlog implementation.
+We're down to 39 lines of code, so about twice as verbose as the alphaProlog.
 
 An even more radical step would be to support a preprocess phase on
 the body of each clause:
@@ -171,7 +173,6 @@ the body of each clause:
   (['(par ~p1 ~p2) 'tau_a '(res (nom/tie n (par ~q1 ~q2)))]
    (stepo' p1 (nom/tie n (out_a ~x ~n)) (nom/tie n ~q1))
    (stepo' p2 (nom/tie n (in_a ~x ~n)) (nom/tie n ~q2)))
-
   (['(res (nom/tie n p0)) _ '(res (nom/tie n q0))]
    (stepo p0 a q0)
    (nom/hash n a))
@@ -186,11 +187,13 @@ the body of each clause:
    (renameo y z q2 r2)))
 ```
 
-We are now very close the concision of the alphaProlog program. A
-preprocessing pass seems more appealing then `letsyn` at the moment.
+This is 25 lines of code, only a little bit more verbose than
+alphaProlog. Because we want support multiple preprocessors, we can't
+ues a short name like `\` for `nom/tie`. A preprocessing pass seems
+more appealing then `letsyn` at the moment.
 
 What follows is a sketch of what the preprocessor api and extension
-looks like.
+might look like:
 
 ```clojure
 (defmethod preprocess 'unquote
