@@ -165,22 +165,23 @@ the body of each clause:
   (['(par ~p1 ~p2) _ '(par ~p1 ~q2)] (stepo p2 a q2))
   (['(par ina ~q) 'tau_a _])
   (['(par ~q ina) 'tau_a _])
-  (['(par ~p1 ~p2) 'tau_a '(res (\ n (par ~q1 ~q2)))]
-   (stepo' p1 (\ n (in_a ~x ~n)) (\ n ~q1))
-   (stepo' p2 (\ n (out_a ~x ~n)) (\ n ~q2)))
-  (['(par ~p1 ~p2) 'tau_a '(res (\ n (par ~q1 ~q2)))]
-   (stepo' p1 (\ n (out_a ~x ~n)) (\ n ~q1))
-   (stepo' p2 (\ n (in_a ~x ~n)) (\ n ~q2)))
-  (['(res (nom/tie n p0)) _ '(res (\ n q0))]
-     (stepo p0 a q0)
-     (nom/hash n a))
+  (['(par ~p1 ~p2) 'tau_a '(res (nom/tie n (par ~q1 ~q2)))]
+   (stepo' p1 (nom/tie n (in_a ~x ~n)) (nom/tie n ~q1))
+   (stepo' p2 (nom/tie n (out_a ~x ~n)) (nom/tie n ~q2)))
+  (['(par ~p1 ~p2) 'tau_a '(res (nom/tie n (par ~q1 ~q2)))]
+   (stepo' p1 (nom/tie n (out_a ~x ~n)) (nom/tie n ~q1))
+   (stepo' p2 (nom/tie n (in_a ~x ~n)) (nom/tie n ~q2)))
+
+  (['(res (nom/tie n p0)) _ '(res (nom/tie n q0))]
+   (stepo p0 a q0)
+   (nom/hash n a))
   (['(out ~x ~y ~q) '(out_a ~x ~y) _])
   (['(par ~p1 ~p2) 'tau_a '(par ~r1 ~q1)]
-   (stepo' p1 (\ y (in_a ~x ~y)) (\ y ~q1))
+   (stepo' p1 (nom/tie y (in_a ~x ~y)) (nom/tie y ~q1))
    (stepo p2 (out_a ~x ~z) q2)
    (renameo y z q1 r1))
   (['(par ~p1 ~p2) 'tau_a '(par ~q1 ~r2)]
-   (stepo' p2 (\ y (in_a ~x ~y)) (\ y ~q2))
+   (stepo' p2 (nom/tie y (in_a ~x ~y)) (nom/tie y ~q2))
    (stepo p1 (out_a ~x ~z) q1)
    (renameo y z q2 r2)))
 ```
@@ -192,20 +193,20 @@ What follows is a sketch of what the preprocessor api and extension
 looks like.
 
 ```clojure
-(defmethod parse 'unquote
+(defmethod preprocess 'unquote
   [env sym]
   {:env (update-in env [:scope :fresh] conj nom)
    :form sym})
 
-(defmethod parse :default
+(defmethod preprocess :default
   [env [x & xs]]
   {:env env
-   :form `('~x ~@(map parse xs))})
+   :form `('~x ~@(map preprocess xs))})
 
-(defmethod parse '\
+(defmethod preprocess 'nom/tie
   [env [nom body]]
   {:env (update-in env [:noms] conj nom)
-   :form `(nom/tie ~nom ~(parse body)})
+   :form `(nom/tie ~nom ~(preprocess body)})
 
 (defmethod emit-scope [:scope :fresh]
   [vs body]
