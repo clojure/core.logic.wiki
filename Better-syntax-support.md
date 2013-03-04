@@ -30,7 +30,7 @@ step (par (P,Q)) tau_a (par (P',Q''))  :-
 step (rep P) A P' :- step (par (P, (rep P))) A P'.
 ```
 
-This 21 lines of code not counting the blank lines.
+This is 21 lines of code not counting the blank lines.
 
 Nada Amin's translation to core.logic currently looks like the
 following
