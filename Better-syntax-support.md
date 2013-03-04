@@ -221,3 +221,30 @@ might look like:
   `(clojure.core.logic.nominal/fresh [~@vs]
      ~body))
 ```
+
+As pointed out by Nada Amin here's another nice enhancement. In the
+alphaProlog code it's not necessary to name parameters.
+
+```prolog
+step (sum (P, Q)) A (P') :- step P A P'.
+```
+
+And this translates to:
+
+```clj
+(defne stepo [p a q]
+  ... 
+  (['(sum ~p1 ~p2)] (stepo p1 a q))
+  ...)
+```
+
+But if `defne` supported dropping the vector we could do something like this:
+
+```
+(defne stepo
+  ...
+  (['(sum ~p ~q) a p'] (stepo p a p'))
+  ...)
+```
+
+We could make this work by inferring the argument vector from the patterns.
