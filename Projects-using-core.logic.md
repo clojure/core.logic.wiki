@@ -11,3 +11,4 @@
 * [damp.qwal](http://github.com/ReinoutStevens/damp.qwal), regular path expressions
 * [damp.ekeko](http://github.com/cderoove/damp.ekeko), query the Java AST in Eclipse
 * [funnyqt](https://github.com/jgralab/funnyqt), a model querying and transformation library
+* [topoged](https://github.com/m0smith/topoged), querying genealogical information
