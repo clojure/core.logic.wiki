@@ -189,7 +189,7 @@ the body of each clause:
 
 This is 25 lines of code, only a little bit more verbose than
 alphaProlog. Because we want support multiple preprocessors, we can't
-ues a short name like `\` for `nom/tie`. A preprocessing pass seems
+use a short name like `\` for `nom/tie`. A preprocessing pass seems
 more appealing then `letsyn` at the moment.
 
 What follows is a sketch of what the preprocessor api and extension
