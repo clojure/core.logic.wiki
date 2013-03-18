@@ -3,6 +3,7 @@
 ### Immediate
 * [[Improving the Constraint Framework]]
 * [[Better Syntax Support]]
+* [[Polymorphic Constraints]]
 * [[Search Customization & Instrumentation]]
 * [[Constraints & Modes]]
 * [[Entanglement]]
