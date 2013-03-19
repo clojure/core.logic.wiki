@@ -50,7 +50,17 @@ presento
 ----
 
 `presento` provides some interesting challenges as far as trusted
-constraint go. Consider the following program:
+constraint go. `presento` is used to determine whether a particular
+term appears in some other term. Both parameters to `presento` may be
+fresh.
+
+```clj
+(run* [q]
+  (presento :a '(:a :b :c)))
+;; => (_0)
+```
+
+But consider the following program:
 
 ```clj
 (run* [q]
@@ -70,4 +80,5 @@ is because the list can only contain 3 values, not 4. However as long
 as one of terms in `l` is a tree term than this may be satisfiable.
 
 `presento` needs to carefully watch changes (including constraints!)
-on all the terms involved. Given this can `presento` be made efficient?
+on all the terms involved. Given this can `presento` be made
+efficient?
