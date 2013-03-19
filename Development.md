@@ -4,6 +4,7 @@
 * [[Improving the Constraint Framework]]
 * [[Better Syntax Support]]
 * [[Polymorphic Constraints]]
+* [[Trusted Constraints]]
 * [[Search Customization & Instrumentation]]
 * [[Constraints & Modes]]
 * [[Entanglement]]
