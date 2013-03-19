@@ -48,3 +48,26 @@ specify which constraints they trust.
 
 presento
 ----
+
+`presento` provides some interesting challenges as far as trusted
+constraint go. Consider the following program:
+
+```clj
+(run* [q]
+  (fresh [a b c d
+          l x y z]
+    (distincto [a b c d])
+    (= l [x y z])
+    (presento a l)
+    (presento b l)
+    (presento c l)
+    (presento d l)))
+```
+
+Upon closer inspection if the user states that `a`, `b`, `c`, and `d`
+are all symbols via a constraint like `symbolo` this should fail! This
+is because the list can only contain 3 values, not 4. However as long
+as one of terms in `l` is a tree term than this may be satisfiable.
+
+`presento` needs to carefully watch changes (including constraints!)
+on all the terms involved. Given this can `presento` be made efficient?
