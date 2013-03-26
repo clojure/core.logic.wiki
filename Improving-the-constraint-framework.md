@@ -42,11 +42,11 @@ A possible approach that addresses the current shortcomings:
     (-watched-stores [this] #{::subst ::fd})))
 ```
 
-`IConstraintStep` allows us get the latest domains provide that
-information to any subsequent steps, regardless of the order in which
-we might run them - this is important as the order varies between when
-the constraint runs the first time and when it runs from the
-constraint store.
+`IConstraintStep` allows us to provide the latest domain information
+to any subsequent step, regardless of the order in which we might run
+them - this is important as the order varies between when the
+constraint runs the first time and when it runs from the constraint
+store.
 
 This also means the current implementations are mostly a mechanical
 transformation to this style.
