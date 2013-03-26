@@ -16,23 +16,23 @@ A possible approach that addresses the current shortcomings:
     IConstraintStep
     (-step [this s]
       (let-dom s [u du v dv]
-        (reify
-          IRunnable
-          (-runnable? [_ s]
-            (and (domain? du) (domain? dv)
-                 (or (singleton-dom? du)
-                     (singleton-dom? dv)))))
-          IEntailed
-          (-entailed? [_ s]
-            (disjoint? du dv))
-          IEnforce
-          (-enforce [_ s]
-            (cond
-              (and su? sv? (= du dv)) nil
-              su? (when-let [vdiff (difference dv du)]
-                  ((process-dom v vdiff) s))
-              :else (when-let [udiff (difference du dv)]
-                      ((process-dom u udiff) s)))))))
+        (let [su? (singleton-dom? du)
+              sv? (singleton-dom? dv)])
+          (reify
+            IRunnable
+            (-runnable? [_ s]
+              (and (domain? du) (domain? dv) (or su? suv?)))
+            IEntailed
+            (-entailed? [_ s]
+              (disjoint? du dv))
+            IEnforce
+            (-enforce [_ s]
+              (cond
+                (and su? sv? (= du dv)) nil
+                su? (when-let [vdiff (difference dv du)]
+                    ((process-dom v vdiff) s))
+                :else (when-let [udiff (difference du dv)]
+                        ((process-dom u udiff) s)))))))
     IConstraintWatchedStores
     (-watched-stores [this] #{::subst ::fd})))
 ```
