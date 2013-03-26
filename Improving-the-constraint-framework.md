@@ -13,31 +13,26 @@ A possible approach that addresses the current shortcomings:
     IConstraintOp
     (-rator [_] `!=fd)
     (-rands [_] [u v])
-    IEntailed
-    (-entailed? [this _ vs]
-      (disjoint? (get vs u) (get vs v)))
     IConstraintStep
     (-step [this s]
       (let-dom s [u du v dv]
-        (let [su? (singleton-dom? du)
-              sv? (singleton-dom? dv)]
-          (and (domain? du) (domain? dv) (or su? sv?)
-            (reify
-              IEntailed
-              (-entailed? [_ s]
-                (-entailed? this s {u du v dv}))
-              IEnforce
-              (-enforce [_ s]
-                (cond
-                  (and su? sv? (= du dv)) nil
-                  
-                  su?
-                  (when-let [vdiff (difference dv du)]
-                    ((process-dom v vdiff) s))
-                  
-                  :else
-                  (when-let [udiff (difference du dv)]
-                    ((process-dom u udiff) s)))))))))
+        (reify
+          IRunnable
+          (-runnable? [_ s]
+            (and (domain? du) (domain? dv)
+                 (or (singleton-dom? du)
+                     (singleton-dom? dv)))))
+          IEntailed
+          (-entailed? [_ s]
+            (disjoint? du dv))
+          IEnforce
+          (-enforce [_ s]
+            (cond
+              (and su? sv? (= du dv)) nil
+              su? (when-let [vdiff (difference dv du)]
+                  ((process-dom v vdiff) s))
+              :else (when-let [udiff (difference du dv)]
+                      ((process-dom u udiff) s)))))))
     IConstraintWatchedStores
     (-watched-stores [this] #{::subst ::fd})))
 ```
@@ -83,20 +78,22 @@ The above outlined approach would benefit FD constraints the most, consider what
     IConstraintOp
     (-rator [_] `!=)
     (-rands [_] (seq (recover-vars p)))
-    IEntailed
-    (-entailed? [this _ _]
-      (empty? p))
     IConstraintStep
     (-step [this s]
-      (when (some #(not= (walk s %) %) (recover-vars p))
-        (reify
-          IEnforce
-          (-enforce [_ s]
-            (let [p (new-prefix p s)]
-              (if p
-                (when-not (empty? p)
-                  ((updatecg (with-meta (!=c p) (meta this)) a))
-                a))))))
+      (reify
+        IRunnable
+        (-runnable? [_ s]
+           (when (some #(not= (walk s %) %) (recover-vars p))))
+        IEntailed
+        (-entailed? [this _ _]
+          (empty? p))
+        IEnforce
+        (-enforce [_ s]
+          (let [p (new-prefix p s)]
+            (if p
+              (when-not (empty? p)
+                ((updatecg (with-meta (!=c p) (meta this)) a))
+              a))))))
     IConstraintWatchedStores
     (-watched-stores [this] #{::subst})))
 ```
