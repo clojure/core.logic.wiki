@@ -79,7 +79,7 @@ You can of course use disequality on much more complex terms:
     (== q [x y])))
 ```
 
-This means something slightly different than what you might think at first glance. It acutally reads as "It should never be the case the x is equal to 2 AND y is equal to 1." Thus if `y` gets unified with the value 3 this whole constraint can be discarded. However if `y` gets unified with 1 then the constraint will continue checking to ensure that `x` never becomes unified with 2.
+This means something slightly different than what you might think at first glance. It actually reads as "It should never be the case the x is equal to 2 AND y is equal to 1." Thus if `y` gets unified with the value 3 this whole constraint can be discarded. However if `y` gets unified with 1 then the constraint will continue checking to ensure that `x` never becomes unified with 2.
 
 ### CLP(FD)
 
