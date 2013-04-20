@@ -3,16 +3,23 @@ there are some clearer paths towards improvement.
 
 ## root-var
 
-Now that the improved constraint framework and it's performance
+Now that the improved constraint framework and its performance
 benefits are landed in master we should take a closer look at
-`root-var` and `root-val`. YourKit consistently shows these as the
-worst offenders with respect to "Own Time". The reason we need them is
-because of var aliasing. However we've already gone down the path of
-"rooting" all constraint parameters. Perhaps `cgoal` could do this
-step explicitly and construct the real constraint with only
-roots. This means that anything on the constraint call paths will
-be guaranteed to be a root making calls calls to `root-var`
-unnecessary. It seems we would still need `root-val` of course.
+`root-var`. YourKit consistently shows `root-var` and `root-val` as
+the worst offenders with respect to "Own Time". The reason we need
+`root-var` is because of var aliasing and `root-val` is needed because
+of how we store domains.
+
+However we've already gone down the path of "rooting" all constraint
+parameters in `addcg`. Perhaps `cgoal` could do this step instead and
+construct the real constraint with only roots. This means that
+anything on the constraint call paths will be guaranteed to be a root
+making calls calls to `root-var` unnecessary.
+
+One issue is this optimization may make the most sense for CLP(FD)
+where the constraint parameters are not complex terms. But perhaps
+not? Tree constraints tend to recursive apply the constraint to
+sub terms instead of.
 
 ## Disjunctive Constraints
 
