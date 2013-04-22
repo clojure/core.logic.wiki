@@ -2,6 +2,7 @@
 
 ### Immediate
 * [[Improving the Constraint Framework]]
+* [[External Solvers]]
 * [[Better Syntax Support]]
 * [[Polymorphic Constraints]]
 * [[Trusted Constraints]]
