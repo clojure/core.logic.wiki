@@ -3,6 +3,11 @@ We should look at [HANSEI](http://okmij.org/ftp/kakuritu/index.html), [Church](h
 [Markov Chain Monte Carlo & Gibbs Sampling](http://en.wikipedia.org/wiki/Gibbs_sampling) seem to be the hot topic these days. It's interesting that some promising work has been done executing this stuff on GPUs.
 
 # Existing Projects in the space
+## Nils Bertschinger's Work
+Nils has already written a probabilistic embedding in Clojrue 
+* The [repo](https://github.com/bertschi/ProbClojureNice) is on GitHub
+* A [paper](http://ozk.unizd.hr/proceedings/index.php/els/article/view/102/106) describing the work
+
 ## Church
 * A good [video](http://videolectures.net/aaai2012_tenenbaum_grow_mind/) on Church. 
 * A good [tutorial](http://projects.csail.mit.edu/church/wiki/Probabilistic_Models_of_Cognition)
