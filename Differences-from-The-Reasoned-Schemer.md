@@ -2,7 +2,7 @@ The following are the most important differences from version of miniKanren desc
 
 * **#s** is **s#**
 * **#u** is **u#**
-* **conde** is actually **condi**. There is no **conde** as is presented in the book. This means the order of results may not match what is shown in the book.
+* Clojure.logic's **conde** is actually the book's **condi**. Clojure.logic offers no **conde** as is presented in the book. This means the order of results may not match what is shown in the book when you use **conde**.
 * **conde** does not support defining an **else** clause. Just use a **(s# ...)** at the end of your **conde**.
 * Clojure has no way to create pairs (sequences with improper tails). The core.logic **lcons** constructor fn provides this behavior. **llist** is a convenience macro that expands out into nested **lcons** expressions.
 * **nullo** is **emptyo**
