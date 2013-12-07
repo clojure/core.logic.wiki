@@ -197,7 +197,7 @@ Find out more on the [core.logic.nominal wiki page](https://github.com/clojure/c
 
 ## Definite Clause Grammars (Experimental)
 
-core.logic has Prolog-type [Definite Clause Grammar](http://http://en.wikipedia.org/wiki/Definite_clause_grammar) syntax for parsing. Until core.logic gets support for environment trimming this feature should be considered for experimental use only.
+core.logic has Prolog-type [Definite Clause Grammar](http://en.wikipedia.org/wiki/Definite_clause_grammar) syntax for parsing. Until core.logic gets support for environment trimming this feature should be considered for experimental use only.
 
 ```clj
 (def-->e verb [v]
