@@ -229,7 +229,7 @@ either 1 or 2 or 3, as we wanted.  Now we have our full demonstration:
 
 First we use run* and ask it to return the value of the lvar q under a
 set of constraints. In the first we constrain q to have the value (1,
-2, 3), that is, q can be either 1 or 2 or 3.  The we constrain the
+2, 3), that is, q can be either 1 or 2 or 3.  Then we constrain the
 same lvar, q, to have the value (3, 4, 5), that is, q can be 3 or 4
 or 5.  In order to satisfy both constraints q can only be 3, hence
 run* returns (3).  Another way to write the same thing, with
@@ -397,7 +397,7 @@ s. So:
  (run* [q]
    (conso 1 [2 3] q))
 
-returns ((1 2 3)); that is, q is the lvar than can only take on the
+returns ((1 2 3)); that is, q is the lvar that can only take on the
 value of the list (1 2 3).  We have asked run* to find the value of
 q, being a list with head 1 and rest (2 3), and it finds (1 2 3).
 
