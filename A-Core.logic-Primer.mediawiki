@@ -239,7 +239,7 @@ unification is
    (fresh [a]
      (membero a [1 2 3])
      (membero q [3 4 5])
-     (== a q))))
+     (== a q)))
 
 Here we introduce an additional lvar, a, with fresh and constrain it
 to being either 1 or 2 or 3.  Then we constrain q to being either 3 or
