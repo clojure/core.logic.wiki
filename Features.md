@@ -4,39 +4,39 @@ Note: The examples in this section only work in core.logic < 0.8.5. For an examp
 Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>defrel</code> and <code>fact</code>.
 
 ```clj
-(defrel man p)
-(fact man 'Bob)
-(fact man 'John)
-(fact man 'Ricky)
+(pldb/db-rel man p)
+(pldb/db-rel woman p)
+(pldb/db-rel likes p1 p2)
+(pldb/db-rel fun p)
 
-(defrel woman p)
-(fact woman 'Mary)
-(fact woman 'Martha)
-(fact woman 'Lucy)
-    
-(defrel likes p1 p2)
-(fact likes 'Bob 'Mary)
-(fact likes 'John 'Martha)
-(fact likes 'Ricky 'Lucy)
+(def facts0
+  (pldb/db
+   [man 'Bob]
+   [man 'John]
+   [man 'Ricky]
 
-(defrel fun p)
-(fact fun 'Lucy)
+   [woman 'Mary]
+   [woman 'Martha]
+   [woman 'Lucy]
 
-(run* [q]
-  (fresh [x y]
-    (fun y)
-    (likes x y)
-    (== q [x y]))) ; ([Ricky Lucy])
+   [likes 'Bob 'Mary]
+   [likes 'John 'Martha]
+   [likes 'Ricky 'Lucy]))
+
+(def facts1 (-> facts0 (pldb/db-fact fun 'Lucy)))
+
+(pldb/with-db facts1
+  (run* [q]
+    (fresh [x y]
+      (fun y)
+      (likes x y)
+      (== q [x y])))) ; ([Ricky Lucy])
 ```
 
 It's important to index relationships so that the time to run queries doesn't grow linearly with the number of facts. You can create indexes for any element of the fact tuple. Note that this has implications for memory usage.
 
 ```clj
-; Clojure 1.3.0
-(defrel likes ^:index p1 ^:index p2)
-
-; Clojure 1.2.0
-(defrel likes ^{:index true} p1 ^{:index true} p2)
+(pldb/db-rel likes ^:index p1 ^:index p2)
 ```
 
 ## A la carte unifier
