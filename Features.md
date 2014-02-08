@@ -46,14 +46,6 @@ core.logic comes with a unifier that can be used much like [core.unify](https://
 (unifier '(?x ?y ?z) '(1 2 ?y)) ; (1 2 _.0)
 ```
 
-The above is quite slow since we have to walk the data structure and replace the logic var symbols. It's more efficient to <code>prep</code> the expressions before hand if you're going to be unifying the same expressions over and over again.
-
-```clj
-(let [[u w] (map prep ['(?x ?y) (1 2)])]
-  (unifier* u w))
-
-```
-
 ## Constraint Logic Programming (CLP)
 
 core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, know as CLP(FD).
