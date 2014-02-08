@@ -1,6 +1,5 @@
 ## Simple in-memory database
-Note: The examples in this section only work in core.logic < 0.8.5. For an example of how to use the new pldb (persistent logic database), see [pldb](https://github.com/threatgrid/pldb).
-***
+
 Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>defrel</code> and <code>fact</code>.
 
 ```clj
