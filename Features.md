@@ -76,7 +76,7 @@ This means something slightly different than what you might think at first glanc
 
 ### CLP(FD)
 
-core.logic now has useful operators for constraint logic programming over finite domains, that is postitive integers. Prior to these additions arithmetic often required copious use of `project` making these core.logic programs non-relational.
+core.logic now has useful operators for constraint logic programming over finite domains, that is positive integers. Prior to these additions arithmetic often required copious use of `project` making these core.logic programs non-relational.
 
 core.logic include the following CLP(FD) operators in the `clojure.core.logic.fd` namespace: `+`, `-`, `*`, `quot`, `==`, `!=`, `<`, `<=`, `>`, `>=`, and `distinct`. The following examples assume that you've required the `clojure.core.logic.fd` namespace and aliased it to `fd`.
 
