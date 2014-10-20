@@ -48,7 +48,7 @@ core.logic comes with a unifier that can be used much like [core.unify](https://
 
 ## Constraint Logic Programming (CLP)
 
-core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, know as CLP(FD).
+core.logic has rapidly evolving support for different forms of [constraint logic programming](http://en.wikipedia.org/wiki/Constraint_logic_programming), CLP for short. core.logic is designed to be extensible to different constraint domains. Out of the box it supports disequality constraints over trees, known as CLP(Tree), and constraint over finite domains, known as CLP(FD).
 
 ### CLP(Tree)
 
