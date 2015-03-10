@@ -4,7 +4,6 @@ Basic core.logic works with ClojureScript. Some things that work in Clojure have
 
 * disequality constraints
 * tabling
-* facts / rels
 * simple unifier
 
 ## Using core.logic from ClojureScript
@@ -13,8 +12,7 @@ Using core.logic from ClojureScript requires doing a little bit more work as the
 
 ```clojure
 (ns example
-  (:require-macros [cljs.core.logic.macros :as m])
-  (:use [cljs.core.logic :only [membero]]))
+  (:require [cljs.core.logic :as m :refer [membero]]))
 
 (m/run* [q]
   (membero q '(:cat :dog :bird :bat :debra)))
