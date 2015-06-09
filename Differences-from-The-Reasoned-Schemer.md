@@ -1,4 +1,4 @@
-The following are the most important differences from version of miniKanren described in The Reasoned Schemer (TRS).
+The following are the most important differences from the version of miniKanren described in The Reasoned Schemer (TRS).
 
 * **#s** is **s#**
 * **#u** is **u#**
