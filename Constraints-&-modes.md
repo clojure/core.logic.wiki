@@ -14,7 +14,7 @@ The body of the constraint would run when one of the modes have been satisfied. 
 
 ### Complications
 
-It turns out that implementing assoc isn't quite as simple as it sounds. When going in "reverse" there actually mutiple possibilities if the first argument to `assocc` is fresh. This leads me to think a better test of this functionality would be a proper implementation of `conjo` which would be polymorphic on its input and output arguments.
+It turns out that implementing assoc isn't quite as simple as it sounds. When going in "reverse" there actually multiple possibilities if the first argument to `assocc` is fresh. This leads me to think a better test of this functionality would be a proper implementation of `conjo` which would be polymorphic on its input and output arguments.
 
 Imagine the following where `v` is fresh and `o` is a bound to a map.
 
