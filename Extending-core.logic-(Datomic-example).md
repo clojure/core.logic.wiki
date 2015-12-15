@@ -19,7 +19,7 @@ We can implement <code>IUnifyTerms</code> For Datomic datums like so:
 
 ```clojure
    (extend-type datomic.Datom
-     IUnifyTerms
+     clojure.core.logic.protocols.IUnifyTerms
      (unify-terms [u v s]
        (unify-with-datom* u v s)))
 ```
