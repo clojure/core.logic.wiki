@@ -102,7 +102,7 @@ following
 This is 60 lines of code, nearly 3X more than alphaProlog!
 
 While it can be partially cleaned up with the `defne` pattern matching
-sugar, something more is necessray. We should perhaps provide a
+sugar, something more is necessary. We should perhaps provide a
 `letsyn` macro which delivers the intelligent handling of unquoted
 vars. Both `letfn` and `defne` should support simple extensible
 parsing.
