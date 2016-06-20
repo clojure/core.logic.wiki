@@ -19,7 +19,7 @@ We can implement <code>IUnifyTerms</code> For Datomic datums like so:
 
 ```clojure
    (extend-type datomic.Datom
-     clojure.core.logic.protocols.IUnifyTerms
+     clojure.core.logic.protocols/IUnifyTerms
      (unify-terms [u v s]
        (unify-with-datom* u v s)))
 ```
@@ -46,7 +46,7 @@ Unification is a binary operation - we must handle the possibility of a datum ap
 
 ```clojure
    (extend-type clojure.lang.PersistentVector
-     IUnifyTerms
+     clojure.core.logic.protocols/IUnifyTerms
      (unify-terms [u v s]
        (if (datom? v)
          (unify-with-datom* v u s)
