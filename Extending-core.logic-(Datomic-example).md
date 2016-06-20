@@ -6,8 +6,9 @@ For the following examples we assume you have created a Datomic test db and the 
 
 ```clojure
 (ns example
-  (:use [datomic.api :only [db q] :as d])
-  (:use [clojure.core.logic]))
+  (:use [datomic.api :only [db q] :as d]
+        [clojure.core.logic]
+        [clojure.core.logic.datomic :only [datom?]]))
 
 (def uri "datomic:dev://localhost:4334/test")
 (def conn (d/connect uri))
