@@ -20,7 +20,7 @@ A non-exhaustive list of influences and references:
 * [Efficient representations for triangular substitutions: A comparison in miniKanren](https://www.cs.indiana.edu/~lkuper/papers/walk.pdf)
 * [A pattern matcher for miniKanren, or, how to get into trouble with CPS macros](http://www.cs.indiana.edu/~lkuper/papers/lambdae.pdf)
 * [Kanren](http://kanren.sourceforge.net/)
-* [Logical JVM: Implementing the miniKanren logic system in Scala](http://hircus.multics.org/kanren/presentation.html)
+* [Logical JVM: Implementing the miniKanren logic system in Scala](https://web.archive.org/web/20120607112047/http://hircus.multics.org/kanren/presentation.html)
 * [minikanren-scala](https://github.com/hircus/minikanren-scala)
 * [Purely Functional Data Strucutres](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.64.3080&rep=rep1&type=pdf)
 * [Using Datalog with Binary Decision Diagrams for Program Analysis](http://people.csail.mit.edu/mcarbin/papers/aplas05.pdf)
