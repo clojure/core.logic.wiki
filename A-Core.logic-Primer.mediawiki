@@ -334,7 +334,7 @@ twice, once for each clause.
       [succeed]
       [fail]))
 
-returns (_.0) because conde suceeds only for the first clause.
+returns (_.0) because conde succeeds only for the first clause.
 
 The above examples show the logical structure, but let's see some output.
 
