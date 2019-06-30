@@ -1,6 +1,6 @@
 CLP(Set) would be a welcome additions to the constraint solvers provided out of the box. It would remove the need for inefficient usage of `membero` you see so often in core.logic code.
 
-CLP(Set) for completely ground sets is not difficult and could be accomplished easily via [[Constraints & Modes]]. However CLP(Set) which allows for partially instantiated sets would be extremly powerful and could support writing some very useful source analysis tools.
+CLP(Set) for completely ground sets is not difficult and could be accomplished easily [Constraints & Modes](https://github.com/clojure/core.logic/wiki/Constraints-&-Modes). However CLP(Set) which allows for partially instantiated sets would be extremely powerful and could support writing some very useful source analysis tools.
 
 Imagine the following code:
 
