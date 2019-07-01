@@ -1,6 +1,6 @@
 ## Simple in-memory database
 
-Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>db-rel</code> and <code>fact</code>.
+Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>db-rel</code> and <code>db-fact</code>.
 
 ```clj
 (pldb/db-rel man p)
