@@ -15,5 +15,5 @@ Using core.logic from ClojureScript requires doing a little bit more work as the
   (:require [cljs.core.logic :as m :refer [membero]]))
 
 (m/run* [q]
-  (membero q '(:cat :dog :bird :bat :debra)))
+  (membero q '(:cat :dog :bird :bat :zebra)))
 ```
