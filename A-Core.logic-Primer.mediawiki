@@ -52,8 +52,8 @@ Constraints are expressions that limit the values the lvars may assume.
 An example is useful here.  The core.logic program
 
  (run* [q]
-   (memberof q [1 2 3])
-   (memberof q [2 3 4]))
+   (membero q [1 2 3])
+   (membero q [2 3 4]))
 
 is read: run the logic engine and return all values of q such that q
 is a member of the vector (1 2 3) and a member of the vector (2 3 4).  It
