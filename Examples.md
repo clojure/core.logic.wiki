@@ -42,15 +42,13 @@
         y (range y (+ y 3))]
     (get-in rows [x y])))
 
-(defn init [vars hints]
-  (if (seq vars)
-    (let [hint (first hints)]
-      (all
-        (if-not (zero? hint)
-          (== (first vars) hint)
-          succeed)
-        (init (next vars) (next hints))))
+(defn bind [var hint]
+  (if-not (zero? hint)
+    (== var hint)
     succeed))
+
+(defn bind-all [vars hints]
+  (and* (map bind vars hints)))
 
 (defn sudokufd [hints]
   (let [vars (repeatedly 81 lvar)
@@ -62,7 +60,7 @@
     (run 1 [q]
       (== q vars)
       (everyg #(fd/in % (fd/domain 1 2 3 4 5 6 7 8 9)) vars)
-      (init vars hints)
+      (bind-all vars hints)
       (everyg fd/distinct rows)
       (everyg fd/distinct cols)
       (everyg fd/distinct sqs))))
