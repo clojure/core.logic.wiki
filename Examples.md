@@ -91,6 +91,8 @@
 ```
 ### A type inferencer for the simply typed lambda calculus
 
+More information: https://github.com/frenchy64/Logic-Starter/wiki
+
 ```clj
 (ns simple-typed-lambda-calculus
    (:refer-clojure :exclude [==])
