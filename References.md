@@ -26,3 +26,4 @@ A non-exhaustive list of influences and references:
 * [Using Datalog with Binary Decision Diagrams for Program Analysis](http://people.csail.mit.edu/mcarbin/papers/aplas05.pdf)
 * [Memoing for Logic Programs](http://portal.acm.org/citation.cfm?id=131299)
 * [Efficient bottom-up abstract interpretation of prolog by means of constraint solving over symbolic finite domains](http://portal.acm.org/citation.cfm?id=692605)
+* [A Checkers Game Implementation Using core.logic](https://dev.to/turbopape/let-s-play-checkers-with-ai-and-clojure-3jco)
