@@ -3,6 +3,8 @@
 Sometimes it's useful to create a list of facts that you want to run queries over. Use <code>db-rel</code> and <code>db-fact</code>.
 
 ```clj
+(require '[clojure.core.logic.pldb :as pldb])
+
 (pldb/db-rel man p)
 (pldb/db-rel woman p)
 (pldb/db-rel likes p1 p2)
