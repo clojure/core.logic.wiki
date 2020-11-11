@@ -17,7 +17,7 @@ The approach is to create a program where each stochastic element (choice point)
 
 ## Church
 * A good [video](http://videolectures.net/aaai2012_tenenbaum_grow_mind/) on Church. 
-* A good [tutorial](http://projects.csail.mit.edu/church/wiki/Probabilistic_Models_of_Cognition)
+* A good [tutorial](http://probmods.org/)
 
 ## Infer.net
 Infer.net is Microsoft's probabilistic programming language in F#
