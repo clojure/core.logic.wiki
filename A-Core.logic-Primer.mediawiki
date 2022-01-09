@@ -93,7 +93,7 @@ Patterns also provide syntactic sugar to make it easy to describe collections in
 
 Patterns treat symbols specially. A symbol with a local binding (ie, function arguments, or declared by something like "let" or "fresh") will be handled as normal. In contrast a symbol that is undefined locally is implicitly treated as a newly named logical variable (as lvar).
 
-The symbol '_ is even more special, and completely ignores local bindings. Each appearance of _ in the pattern will be converted to an lvar - but a new one each time. Thus the pattern [! ! !] (a new, implicit lvar repeated 3 times) can unify with [1 1 1] but not [1 2 3]. The pattern [_ _ _] can unify with either since it is 3 distinct lvar.
+The symbol '_ is even more special, and completely ignores local bindings. Each appearance of _ in the pattern will be converted to an lvar - but a new one each time. Thus the pattern <nowiki>[! ! !]</nowiki> (a new, implicit lvar repeated 3 times) can unify with <nowiki>[1 1 1]</nowiki> but not <nowiki>[1 2 3]</nowiki>. The pattern <nowiki>[_ _ _]</nowiki> can unify with either since it is 3 distinct lvar.
 
 === lcons ===
 
